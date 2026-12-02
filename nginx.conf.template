@@ -1,8 +1,7 @@
+${NGINX_RTMP_MODULE}
 worker_processes 1;
-
-pid /tmp/nginx.pid;
-
-error_log /var/log/nginx/error.log error;
+pid logs/nginx.pid;
+error_log logs/error.log error;
 
 events {
     worker_connections 1024;
@@ -17,8 +16,8 @@ rtmp {
             hls on;
             hls_path ${HLS_PATH};
             hls_fragment 3s;
-            hls_playlist_length 60;
-            on_done    http://127.0.0.1:${APP_PORT}/on_done;
+            hls_playlist_length 60s;
+            on_done http://127.0.0.1:${APP_PORT}/on_done;
         }
     }
 }
@@ -26,7 +25,6 @@ rtmp {
 http {
     server {
         listen ${NGINX_HTTP_PORT};
-        ${IPV6_HTTP_LISTEN}
 
         location / {
             proxy_pass http://127.0.0.1:${APP_PORT};
@@ -37,26 +35,11 @@ http {
             add_header Access-Control-Allow-Origin *;
         }
 
-        # This URL provides RTMP statistics in XML
         location /stat {
             allow 127.0.0.1;
             allow ::1;
             deny all;
             rtmp_stat all;
-
-            # Use this stylesheet to view XML as web page
-            # in browser
-            rtmp_stat_stylesheet stat.xsl;
-        }
-
-        location = /stat.xsl {
-            allow 127.0.0.1;
-            allow ::1;
-            deny all;
-            # XML stylesheet to view RTMP stats.
-            # Copy stat.xsl wherever you want
-            # and put the full directory path here
-            root /usr/local/nginx/html;
         }
 
         location ~ ^/hls/(.+)\.ts$ {
