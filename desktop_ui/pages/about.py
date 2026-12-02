@@ -28,6 +28,8 @@ class AboutPage(QWidget):
         self.asset_name = ""
         self.asset_sha256 = ""
         self.downloaded_path = ""
+        self.downloaded_sha256 = ""
+        self._pending_download_sha256 = ""
         self.info = info
         self._update_state = "not_checked"
         self._update_result = None
@@ -142,13 +144,13 @@ class AboutPage(QWidget):
             self.version_status.setText(t("desktop.update_available").format(version=result["latest"]))
             self.version_detail.setText(t("desktop.update_available_desc"))
             self.download_button.setVisible(bool(self.asset_url))
-            self.install_button.hide()
+            self.install_button.setVisible(bool(self.downloaded_path and self.downloaded_sha256))
         else:
             self.status_changed.emit("current", {})
             self.version_status.setText(t("desktop.up_to_date"))
             self.version_detail.setText(t("desktop.current_version_latest").format(version=result["current"]))
             self.download_button.hide()
-            self.install_button.hide()
+            self.install_button.setVisible(bool(self.downloaded_path and self.downloaded_sha256))
 
     def _check_failed(self, message: str):
         automatic = self._automatic_check
@@ -159,6 +161,7 @@ class AboutPage(QWidget):
 
     def _download(self):
         if self.asset_url and self.asset_name:
+            self._pending_download_sha256 = self.asset_sha256
             self.status_changed.emit("downloading", {})
             self.progress.setValue(0)
             self.progress.show()
@@ -171,11 +174,12 @@ class AboutPage(QWidget):
     def _download_finished(self, path: str):
         self._update_state = "downloaded"
         self.downloaded_path = path
+        self.downloaded_sha256 = self._pending_download_sha256 or self.asset_sha256
         self.status_changed.emit("downloaded", {})
         self.download_button.setEnabled(True)
         self.version_status.setText(t("desktop.update_downloaded"))
         self.version_detail.setText(path)
-        if self.asset_sha256:
+        if self.downloaded_sha256:
             self.install_button.show()
             InfoBar.success(t("desktop.update_downloaded"), t("desktop.update_ready_to_install"), parent=self, position=InfoBarPosition.TOP)
         else:
@@ -183,13 +187,13 @@ class AboutPage(QWidget):
             QDesktopServices.openUrl(QUrl.fromLocalFile(os.path.dirname(path)))
 
     def _install(self):
-        if not self.downloaded_path or not self.asset_sha256:
+        if not self.downloaded_path or not self.downloaded_sha256:
             return
         dialog = self._install_confirmation_dialog()
         if dialog.exec() != QMessageBox.StandardButton.Yes:
             return
         try:
-            launch_update(self.downloaded_path, self.asset_sha256)
+            launch_update(self.downloaded_path, self.downloaded_sha256)
         except UpdateInstallError as exc:
             InfoBar.error(t("desktop.update_install_failed"), str(exc), parent=self, position=InfoBarPosition.TOP)
             return

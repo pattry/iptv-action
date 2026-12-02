@@ -5,7 +5,7 @@ import pytz
 from PySide6.QtCore import QEvent, QRectF, QSize, Qt, QTimer, QUrl, Signal
 from PySide6.QtGui import QColor, QDesktopServices, QPainter
 from PySide6.QtWidgets import QAbstractItemView, QDialog, QHBoxLayout, QStackedWidget, QVBoxLayout, QWidget
-from qfluentwidgets import Action, BodyLabel, CardWidget, DropDownPushButton, FluentIcon, IconWidget, InfoBar, ProgressBar, PushButton, RoundMenu, StrongBodyLabel, TableView, isDarkTheme
+from qfluentwidgets import Action, BodyLabel, CardWidget, DropDownPushButton, FluentIcon, IconWidget, InfoBar, InfoBarPosition, ProgressBar, PushButton, RoundMenu, StrongBodyLabel, TableView, isDarkTheme
 
 import utils.constants as constants
 from desktop_ui.models import ChannelLogoLoader, ChannelTableModel

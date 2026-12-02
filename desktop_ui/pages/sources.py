@@ -596,11 +596,25 @@ class SourceEditor(QWidget):
         return resource_path(self.path_provider(), persistent=True)
 
     def load(self):
+        error = ""
         try:
             with open(self.path(), "r", encoding="utf-8") as file:
                 content = file.read()
         except FileNotFoundError:
             content = ""
+        except UnicodeDecodeError:
+            try:
+                with open(self.path(), "rb") as file:
+                    content = file.read().decode("gb18030")
+                error = t("desktop.source_encoding_fallback")
+            except (OSError, UnicodeDecodeError) as exc:
+                content = ""
+                error = str(exc)
+        except OSError as exc:
+            content = ""
+            error = str(exc)
+        if error:
+            content = f"# {error}\n{content}"
         self.raw_editor.setPlainText(content)
         self.raw_editor.document().setModified(False)
         self._parse(content)
