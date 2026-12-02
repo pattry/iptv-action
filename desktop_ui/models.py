@@ -325,14 +325,13 @@ class ChannelLogoLoader(QObject):
         if logo in self._icons:
             self._icons.move_to_end(logo)
             return True
-        url = QUrl(logo)
-        if url.isLocalFile():
-            icon = QIcon(url.toLocalFile())
-        elif not url.scheme():
+        if os.path.isabs(logo) and os.path.isfile(logo):
             icon = QIcon(logo)
-        else:
-            self._enqueue(logo, url)
+        elif logo.startswith(("http://", "https://")):
+            self._enqueue(logo, QUrl(logo))
             return False
+        else:
+            icon = QIcon(logo)
         if not icon.isNull():
             self._store(logo, icon)
         else:
@@ -580,7 +579,8 @@ class ConfigTableModel(QAbstractTableModel):
         self.rows = _sort_rows(self.rows, key, self._sort_order)
 
     def save(self):
-        for row in self.all_rows:
-            if not row["env_name"] and not row["read_only"]:
-                config.set("Settings", row["key"], row["value"])
-        config.save()
+        config.save_values({
+            ("Settings", row["key"]): row["value"]
+            for row in self.all_rows
+            if not row["env_name"] and not row["read_only"]
+        })

@@ -38,13 +38,14 @@ class UpdateWorker(QObject):
 
     @Slot()
     def run(self):
-        self.loop = asyncio.new_event_loop()
-        asyncio.set_event_loop(self.loop)
-        self.task = self.loop.create_task(self.source.run_once(self._progress, self._report_event))
-        if self._cancel_requested.is_set():
-            self.task.cancel()
-        stream = SignalLogStream(constants.log_path, self.output.emit, sys.stdout)
+        stream = None
         try:
+            self.loop = asyncio.new_event_loop()
+            asyncio.set_event_loop(self.loop)
+            self.task = self.loop.create_task(self.source.run_once(self._progress, self._report_event))
+            if self._cancel_requested.is_set():
+                self.task.cancel()
+            stream = SignalLogStream(constants.log_path, self.output.emit, sys.stdout)
             with redirect_stdout(stream), redirect_stderr(stream):
                 self.loop.run_until_complete(self.task)
         except asyncio.CancelledError:
@@ -52,9 +53,11 @@ class UpdateWorker(QObject):
         except Exception:
             self.failed.emit(traceback.format_exc())
         finally:
-            stream.close()
+            if stream is not None:
+                stream.close()
             self.task = None
-            self.loop.close()
+            if self.loop is not None:
+                self.loop.close()
             self.loop = None
             self.finished.emit()
 
@@ -155,12 +158,12 @@ class OperationWorker(QObject):
 
     @Slot()
     def run(self):
-        service = ChannelOperations()
-        self.loop = asyncio.new_event_loop()
-        asyncio.set_event_loop(self.loop)
-        method = getattr(service, self.operation)
-        self.task = self.loop.create_task(method(progress=self._progress, **self.payload))
         try:
+            service = ChannelOperations()
+            self.loop = asyncio.new_event_loop()
+            asyncio.set_event_loop(self.loop)
+            method = getattr(service, self.operation)
+            self.task = self.loop.create_task(method(progress=self._progress, **self.payload))
             result = self.loop.run_until_complete(self.task)
             self.succeeded.emit(self.operation, result)
         except asyncio.CancelledError:
@@ -169,7 +172,8 @@ class OperationWorker(QObject):
             self.failed.emit(self.operation, traceback.format_exc())
         finally:
             self.task = None
-            self.loop.close()
+            if self.loop is not None:
+                self.loop.close()
             self.loop = None
             self.finished.emit()
 
@@ -266,16 +270,21 @@ class RtmpMonitorWorker(QObject):
 
     @Slot()
     def run(self):
-        while not self.stop_event.is_set():
-            snapshot = fetch_rtmp_snapshot()
-            self.snapshot.emit(snapshot)
-            sampled_at = float(snapshot.get("sampled_at") or 0)
-            if snapshot.get("available") and sampled_at - self.last_persisted >= 60:
-                append_stream_samples(constants.channel_results_path, sampled_at, snapshot.get("streams", []))
-                self.last_persisted = sampled_at
-            self.refresh_event.wait(2)
-            self.refresh_event.clear()
-        self.finished.emit()
+        try:
+            while not self.stop_event.is_set():
+                try:
+                    snapshot = fetch_rtmp_snapshot()
+                    self.snapshot.emit(snapshot)
+                    sampled_at = float(snapshot.get("sampled_at") or 0)
+                    if snapshot.get("available") and sampled_at - self.last_persisted >= 60:
+                        append_stream_samples(constants.channel_results_path, sampled_at, snapshot.get("streams", []))
+                        self.last_persisted = sampled_at
+                except Exception:
+                    pass
+                self.refresh_event.wait(2)
+                self.refresh_event.clear()
+        finally:
+            self.finished.emit()
 
     def stop(self):
         self.stop_event.set()

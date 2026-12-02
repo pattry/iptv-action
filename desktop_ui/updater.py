@@ -2,7 +2,6 @@
 
 import argparse
 import hashlib
-import json
 import os
 import shutil
 import subprocess
@@ -99,19 +98,44 @@ def application_entry(root: Path, platform_name: str | None = None) -> Path:
 def _replace(target: Path, payload: Path, backup: Path) -> None:
     if backup.exists():
         shutil.rmtree(backup)
-    os.replace(target, backup)
+    _replace_path(target, backup)
     try:
-        os.replace(payload, target)
+        _replace_path(payload, target)
     except Exception:
-        os.replace(backup, target)
+        _replace_path(backup, target)
         raise
 
 
+def _replace_path(source: Path, destination: Path, attempts: int = 20) -> None:
+    last_error = None
+    for _ in range(attempts):
+        try:
+            os.replace(source, destination)
+            return
+        except OSError as exc:
+            last_error = exc
+            time.sleep(0.25)
+    raise UpdateError(str(last_error))
+
+
 def _restore(target: Path, backup: Path) -> None:
+    failed = target.with_name(f".{target.name}.failed-restore")
+    if failed.exists():
+        shutil.rmtree(failed)
     if target.exists():
-        shutil.rmtree(target)
+        _replace_path(target, failed)
     if backup.exists():
-        os.replace(backup, target)
+        _replace_path(backup, target)
+    if failed.exists():
+        shutil.rmtree(failed, ignore_errors=True)
+
+
+def _launch_existing(target: Path) -> None:
+    try:
+        if target.exists():
+            subprocess.Popen([str(application_entry(target))], cwd=str(target))
+    except Exception:
+        pass
 
 
 def install_update(pid: int, archive: Path, target: Path, expected_sha256: str) -> None:
@@ -138,7 +162,7 @@ def install_update(pid: int, archive: Path, target: Path, expected_sha256: str) 
             **os.environ,
             "IPTV_API_UPDATE_HEALTH_FILE": str(marker),
         })
-        deadline = time.monotonic() + 20
+        deadline = time.monotonic() + 60
         while time.monotonic() < deadline:
             if marker.is_file():
                 backup_exists = backup.exists()
@@ -154,10 +178,6 @@ def install_update(pid: int, archive: Path, target: Path, expected_sha256: str) 
     except Exception:
         if backup.exists():
             _restore(target, backup)
-            try:
-                subprocess.Popen([str(application_entry(target))], cwd=str(target))
-            except OSError:
-                pass
         raise
     finally:
         marker.unlink(missing_ok=True)
@@ -175,7 +195,11 @@ def main(argv: list[str] | None = None) -> int:
         install_update(args.pid, args.archive.resolve(), args.target.resolve(), args.sha256)
     except Exception as exc:
         error_file = args.archive.with_suffix(args.archive.suffix + ".update-error.txt")
-        error_file.write_text(str(exc), encoding="utf-8")
+        try:
+            error_file.write_text(str(exc), encoding="utf-8")
+        except OSError:
+            pass
+        _launch_existing(args.target.resolve())
         return 1
     return 0
 

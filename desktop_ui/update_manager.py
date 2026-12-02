@@ -8,7 +8,7 @@ from PySide6.QtCore import QObject, QSaveFile, QStandardPaths, QUrl, Signal
 from PySide6.QtNetwork import QNetworkAccessManager, QNetworkReply, QNetworkRequest
 
 
-from utils.version_check import LATEST_RELEASE_API, REPOSITORY_URL, parse_release
+from utils.version_check import LATEST_RELEASE_API, parse_release
 
 
 def _asset_for_platform(assets: list[dict]) -> dict | None:
