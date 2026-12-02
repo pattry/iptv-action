@@ -1,5 +1,6 @@
 import asyncio
 import gzip
+import io
 import re
 import xml.etree.ElementTree as ET
 from collections import defaultdict
@@ -23,6 +24,11 @@ from utils.tools import (
     count_disabled_urls,
     disable_urls_in_file,
 )
+from utils.xml_safety import parse_xml
+
+
+MAX_EPG_COMPRESSED_BYTES = 25 * 1024 * 1024
+MAX_EPG_XML_BYTES = 64 * 1024 * 1024
 
 
 def _normalize_epg_content(content, request_url=None, response=None):
@@ -36,7 +42,10 @@ def _normalize_epg_content(content, request_url=None, response=None):
         content = bytes(content)
 
     if isinstance(content, bytes) and content.startswith(b"\x1f\x8b"):
-        content = gzip.decompress(content)
+        with gzip.GzipFile(fileobj=io.BytesIO(content)) as archive:
+            content = archive.read(MAX_EPG_XML_BYTES + 1)
+        if len(content) > MAX_EPG_XML_BYTES:
+            raise ValueError("EPG XML is too large")
 
     if isinstance(content, bytes):
         return content.decode("utf-8", errors="replace")
@@ -45,9 +54,8 @@ def _normalize_epg_content(content, request_url=None, response=None):
 
 def parse_epg(epg_content, reporter=None, request_url=None):
     try:
-        parser = ET.XMLParser(encoding='UTF-8')
-        root = ET.fromstring(epg_content, parser=parser)
-    except ET.ParseError as exc:
+        root = parse_xml(epg_content)
+    except (ET.ParseError, ValueError) as exc:
         if reporter:
             reporter.warning(
                 "epg.xml_invalid",
@@ -66,15 +74,25 @@ def parse_epg(epg_content, reporter=None, request_url=None):
 
     for channel in root.findall('channel'):
         channel_id = channel.get('id')
-        display_name = channel.find('display-name').text
+        if not channel_id:
+            continue
+        display_name = channel.findtext('display-name') or channel_id
         channels[channel_id] = display_name
 
     for programme in root.findall('programme'):
         channel_id = programme.get('channel')
-        channel_start = datetime.strptime(
-            re.sub(r'\s+', '', programme.get('start')), "%Y%m%d%H%M%S%z")
-        channel_stop = datetime.strptime(
-            re.sub(r'\s+', '', programme.get('stop')), "%Y%m%d%H%M%S%z")
+        start_text = programme.get('start')
+        stop_text = programme.get('stop')
+        title = programme.findtext('title')
+        if not channel_id or not start_text or not stop_text or title is None:
+            continue
+        try:
+            channel_start = datetime.strptime(
+                re.sub(r'\s+', '', start_text), "%Y%m%d%H%M%S%z")
+            channel_stop = datetime.strptime(
+                re.sub(r'\s+', '', stop_text), "%Y%m%d%H%M%S%z")
+        except ValueError:
+            continue
 
         timezone = channel_start.tzinfo
         if timezone not in now_by_timezone:
@@ -83,7 +101,7 @@ def parse_epg(epg_content, reporter=None, request_url=None):
         if channel_start < (now - timedelta(days=7)):
             continue
 
-        channel_text = opencc_t2s.convert(programme.find('title').text)
+        channel_text = opencc_t2s.convert(title)
         channel_elem = ET.Element(
             'programme',
             attrib={
@@ -122,7 +140,7 @@ async def get_epg(names=None, callback=None, extra_entries=None, pause_wait=None
         for url in extra_entries:
             key = _epg_dedup_key(url)
             if url and key and key not in seen_keys:
-                discovered_entries.append(url)
+                discovered_entries.append({"url": url, "allow_private": False})
                 seen_keys.add(key)
 
     disabled_count = count_disabled_urls(constants.epg_path)
@@ -222,6 +240,8 @@ async def get_epg(names=None, callback=None, extra_entries=None, pause_wait=None
                         timeout=config.request_timeout,
                         as_bytes=True,
                         reporter=reporter,
+                        max_bytes=MAX_EPG_COMPRESSED_BYTES,
+                        allow_private=bool(entry.get("allow_private", True)) if isinstance(entry, dict) else True,
                     )
                 content = _normalize_epg_content(payload, request_url=request_url)
             except asyncio.CancelledError:
