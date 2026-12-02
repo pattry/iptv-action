@@ -1,9 +1,12 @@
 import os
+import re
 import sys
 import time
 import ipaddress
+import hmac
 import socket
 import threading
+from urllib.parse import urlsplit
 
 sys.path.append(os.path.dirname(sys.path[0]))
 from flask import Flask, cli as flask_cli, send_from_directory, make_response, request, jsonify, Response
@@ -12,9 +15,10 @@ from utils.config import config
 import utils.constants as constants
 import atexit
 from service.rtmp import start_rtmp_service, stop_rtmp_service, app_rtmp_url, hls_temp_path, STREAMS_LOCK, \
-    hls_running_streams, start_hls_to_rtmp, start_hls_to_rtmp_async, hls_last_access, HLS_IDLE_TIMEOUT, \
-    HLS_WAIT_TIMEOUT, HLS_WAIT_INTERVAL, stop_all_streams, stop_stream, stream_capacity_snapshot
+    hls_running_streams, start_hls_to_rtmp_async, hls_last_access, HLS_IDLE_TIMEOUT, \
+    stop_all_streams, stop_stream, stream_capacity_snapshot, get_channel_data
 import logging
+from utils.console import configure_console
 from utils.i18n import t
 from utils.rtmp_runtime import install_rtmp_runtime, rtmp_runtime_status
 from utils.run_state import read_run_state
@@ -227,6 +231,8 @@ def show_unmatch_log():
 
 
 def _show_log_file(text_path, jsonl_path):
+    if not _local_request():
+        return jsonify({t("name.error"): t("msg.api_local_only")}), 403
     use_jsonl = request.args.get("format", "").lower() in {"json", "jsonl", "ndjson"}
     path = jsonl_path if use_jsonl else text_path
     if os.path.isfile(path) and os.path.getsize(path) > 0:
@@ -258,13 +264,29 @@ def _show_log_file(text_path, jsonl_path):
     return response
 
 
+def _ready_hls_playlist(path: str, min_segments: int = 3) -> str | None:
+    if not os.path.exists(path):
+        return None
+    try:
+        with open(path, "r", encoding="utf-8", errors="ignore") as file:
+            content = file.read()
+    except OSError:
+        return None
+    if content.count("#EXTINF") < min_segments:
+        return None
+    if content.rstrip().endswith("#EXT-X-DISCONTINUITY"):
+        return None
+    return content
+
+
 @app.route('/hls_proxy/<channel_id>', methods=['GET'])
 def hls_proxy(channel_id):
-    if not channel_id:
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", channel_id or ""):
         return jsonify({t("name.error"): t("msg.error_channel_id_required")}), 400
+    if not get_channel_data(channel_id):
+        return jsonify({t("name.error"): t("msg.error_channel_url_not_found")}), 404
 
-    channel_file = f'{channel_id}.m3u8'
-    m3u8_path = os.path.join(hls_temp_path, channel_file)
+    m3u8_path = os.path.join(hls_temp_path, f"{channel_id}.m3u8")
 
     need_start = False
     with STREAMS_LOCK:
@@ -275,55 +297,33 @@ def hls_proxy(channel_id):
                 hls_running_streams.pop(channel_id, None)
 
     if need_start:
-        host = f"{app_rtmp_url}/hls"
         client_ua = request.headers.get('User-Agent') if request and hasattr(request, 'headers') else None
-        print(f"▶️ {client_ua}")
-        process = start_hls_to_rtmp(host, channel_id, client_user_agent=client_ua)
-        if process is None:
-            capacity = stream_capacity_snapshot()
-            occupied = set(capacity["active_streams"]) | set(capacity["starting_streams"])
-            if channel_id not in occupied and capacity["available_slots"] == 0:
-                return jsonify({
-                    t("name.error"): t("msg.rtmp_capacity_reached").format(
-                        limit=capacity["max_streams"],
-                        active=capacity["active_count"],
-                        starting=capacity["starting_count"],
-                    ),
-                    "error_code": "capacity_reached",
-                    **capacity,
-                }), 409
+        result = start_hls_to_rtmp_async(
+            f"{app_rtmp_url}/hls",
+            channel_id,
+            client_user_agent=client_ua,
+        )
+        if not result.get("accepted"):
+            if channel_id in set(result.get("active_streams", [])) | set(result.get("starting_streams", [])):
+                return jsonify({t("name.error"): t("msg.m3u8_hls_not_ready")}), 503, {"Retry-After": "2"}
+            return jsonify({
+                t("name.error"): t("msg.rtmp_capacity_reached").format(
+                    limit=result["max_streams"],
+                    active=result["active_count"],
+                    starting=result["starting_count"],
+                ),
+                "error_code": "capacity_reached",
+                **result,
+            }), 409
 
-    hls_min_segments = 3
-    waited = 0.0
-    while waited < HLS_WAIT_TIMEOUT:
-        if os.path.exists(m3u8_path):
-            try:
-                with open(m3u8_path, 'r', encoding='utf-8', errors='ignore') as f:
-                    content = f.read()
-                segment_count = content.count('#EXTINF')
-                ends_with_discont = content.rstrip().endswith('#EXT-X-DISCONTINUITY')
-                if segment_count >= hls_min_segments and not ends_with_discont:
-                    break
-            except Exception as e:
-                print(t("msg.error_channel_id_m3u8_read_info").format(channel_id=channel_id, info=e))
-        time.sleep(HLS_WAIT_INTERVAL)
-        waited += HLS_WAIT_INTERVAL
+    content = _ready_hls_playlist(m3u8_path)
+    if content is None:
+        return jsonify({t("name.error"): t("msg.m3u8_hls_not_ready")}), 503, {"Retry-After": "2"}
 
-    if not os.path.exists(m3u8_path):
-        return jsonify({t("name.error"): t("msg.m3u8_hls_not_ready")}), 503
-
-    try:
-        with open(m3u8_path, 'rb') as f:
-            data = f.read()
-    except Exception as e:
-        print(t("msg.error_channel_id_m3u8_read_info").format(channel_id=channel_id, info=e))
-        return jsonify({t("name.error"): t("msg.error_m3u8_read")}), 500
-
-    now = time.time()
     with STREAMS_LOCK:
-        hls_last_access[channel_id] = now
+        hls_last_access[channel_id] = time.time()
 
-    return Response(data, mimetype='application/vnd.apple.mpegurl')
+    return Response(content.encode("utf-8"), mimetype='application/vnd.apple.mpegurl')
 
 
 @app.post('/on_done')
@@ -336,6 +336,22 @@ def on_done():
 
 
 def _local_request():
+    token = os.getenv("IPTV_API_ADMIN_TOKEN", "").strip()
+    if token:
+        supplied = request.headers.get("X-API-Token") or request.args.get("token", "")
+        if not hmac.compare_digest(str(supplied), token):
+            return False
+    if request.headers.get("Sec-Fetch-Site", "").lower() == "cross-site":
+        return False
+    origin = request.headers.get("Origin")
+    if origin:
+        try:
+            origin_host = urlsplit(origin).hostname
+        except ValueError:
+            return False
+        if origin_host not in {"127.0.0.1", "::1", "localhost"}:
+            return False
+
     remote = request.remote_addr or ""
     forwarded = request.headers.get("X-Real-IP") if remote in {"127.0.0.1", "::1"} else None
     try:
@@ -424,6 +440,7 @@ def _prompt_rtmp_install():
 
 
 def run_service(prompt_for_install=True):
+    configure_console()
     try:
         if not os.getenv("GITHUB_ACTIONS"):
             if _service_port_is_open(config.app_port):

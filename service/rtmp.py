@@ -15,12 +15,16 @@ import requests
 
 import utils.constants as constants
 from utils.config import config
+from utils.console import configure_console
 from utils.db import ensure_result_data_schema
 from utils.db import get_db_connection, return_db_connection
 from utils.ffmpeg import probe_url_sync, resolve_ffmpeg_executable
+from utils.hls_paths import resolve_hls_paths
 from utils.i18n import t
 from utils.rtmp_runtime import rtmp_runtime_status
 from utils.tools import join_url, resource_path, render_nginx_conf
+
+configure_console()
 
 if sys.platform == "win32":
     nginx_dir = resource_path(os.path.join('utils', 'nginx-rtmp-win32'))
@@ -45,7 +49,9 @@ HLS_IDLE_TIMEOUT = config.rtmp_idle_timeout
 HLS_WAIT_TIMEOUT = 30
 HLS_WAIT_INTERVAL = 0.5
 MAX_STREAMS = config.rtmp_max_streams
-hls_temp_path = resource_path(os.path.join(nginx_dir, 'temp', 'hls'))
+hls_temp_path, hls_root_path = resolve_hls_paths(
+    os.path.join(nginx_dir, "temp", "hls")
+)
 
 _hls_monitor_started_evt = threading.Event()
 _hls_monitor_lock = threading.Lock()
@@ -694,7 +700,11 @@ def start_rtmp_service():
     render_nginx_conf(
         nginx_conf_template,
         nginx_conf,
-        {"${NGINX_RTMP_MODULE}": directive},
+        {
+            "${NGINX_RTMP_MODULE}": directive,
+            "${HLS_PATH}": hls_temp_path.replace("\\", "/"),
+            "${HLS_ROOT}": hls_root_path.replace("\\", "/"),
+        },
     )
     original_dir = os.getcwd()
     try:

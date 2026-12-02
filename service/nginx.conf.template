@@ -14,7 +14,7 @@ rtmp {
         application hls {
             live on;
             hls on;
-            hls_path temp/hls;
+            hls_path ${HLS_PATH};
             hls_fragment 3s;
             hls_playlist_length 60s;
             on_done http://127.0.0.1:${APP_PORT}/on_done;
@@ -36,11 +36,14 @@ http {
         }
 
         location /stat {
+            allow 127.0.0.1;
+            allow ::1;
+            deny all;
             rtmp_stat all;
         }
 
         location ~ ^/hls/(.+)\.ts$ {
-            root temp;
+            root ${HLS_ROOT};
             types {
                 video/mp2t ts;
             }
