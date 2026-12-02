@@ -4,7 +4,10 @@ import subprocess
 from time import time
 
 from utils.ffmpeg.executable import resolve_ffmpeg_executable
+from utils.console import configure_console
 from utils.i18n import t
+
+configure_console()
 
 min_measure_time = 1.0
 stability_window = 4
