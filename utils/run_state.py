@@ -25,6 +25,7 @@ def write_run_state(status, **data):
     path = _path()
     directory = os.path.dirname(path) or "."
     state = {"status": status, "updated_at": time.time(), **data}
+    temporary = None
     try:
         os.makedirs(directory, exist_ok=True)
         fd, temporary = tempfile.mkstemp(prefix="run_state.", suffix=".tmp", dir=directory)
@@ -32,7 +33,8 @@ def write_run_state(status, **data):
             json.dump(state, file, ensure_ascii=False, separators=(",", ":"))
         os.replace(temporary, path)
     except OSError:
-        try:
-            os.unlink(temporary)
-        except OSError:
-            pass
+        if temporary and os.path.exists(temporary):
+            try:
+                os.unlink(temporary)
+            except OSError:
+                pass

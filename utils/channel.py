@@ -1,10 +1,8 @@
 import asyncio
-import gzip
 import hashlib
 import json
 import math
 import os
-import pickle
 import re
 import tempfile
 from collections import defaultdict, Counter, OrderedDict
@@ -14,6 +12,7 @@ from typing import cast
 import utils.constants as constants
 from utils.artifacts import ArtifactWriter
 from utils.alias import Alias
+from utils.cache import load_json_gz
 from utils.channel_quality import channel_result_rejection, is_channel_result_valid
 from utils.config import config
 from utils.channel_repository import upsert_stream_screenshot
@@ -374,24 +373,25 @@ def get_channel_items(whitelist_maps, blacklist, reporter=None) -> CategoryChann
                     urls.append(info_url)
 
         try:
-            with gzip.open(constants.cache_path, "rb") as file:
-                old_result = pickle.load(file) or {}
-                for cate, data in old_result.items():
-                    for name, info_list in data.items():
-                        targets = source_name_targets.get(format_channel_name(name))
-                        if targets:
-                            for target_cate, target_name in targets:
-                                channel_data = channels[target_cate][target_name]
-                                _append_history_items(channel_data, info_list)
-                                if not channel_data:
-                                    for info in info_list:
-                                        old_result_url = info.get("url") if info else None
-                                        if info and info.get(
-                                                "origin") not in retain_origin and old_result_url and not check_url_by_keywords(
-                                            old_result_url, blacklist):
-                                            channel_data.append(info)
-                        else:
-                            unmatched_history[name].extend(info_list)
+            old_result = load_json_gz(constants.cache_path, {})
+            if not isinstance(old_result, dict):
+                old_result = {}
+            for cate, data in old_result.items():
+                for name, info_list in data.items():
+                    targets = source_name_targets.get(format_channel_name(name))
+                    if targets:
+                        for target_cate, target_name in targets:
+                            channel_data = channels[target_cate][target_name]
+                            _append_history_items(channel_data, info_list)
+                            if not channel_data:
+                                for info in info_list:
+                                    old_result_url = info.get("url") if info else None
+                                    if info and info.get(
+                                            "origin") not in retain_origin and old_result_url and not check_url_by_keywords(
+                                        old_result_url, blacklist):
+                                        channel_data.append(info)
+                    else:
+                        unmatched_history[name].extend(info_list)
         except Exception as e:
             if reporter:
                 reporter.warning(
@@ -1522,6 +1522,7 @@ def write_channel_to_file(
                 changed_paths=changed_paths,
                 final_file=config.final_file,
             )
+        return True
     except Exception as e:
         if reporter:
             reporter.error(
@@ -1532,3 +1533,4 @@ def write_channel_to_file(
             )
         else:
             print(t("msg.write_error").format(info=e), flush=True)
+        return False

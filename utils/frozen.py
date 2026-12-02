@@ -1,8 +1,8 @@
-import gzip
 import os
-import pickle
 import time
 from typing import Dict, Optional, Set
+
+from utils.cache import load_json_gz, save_json_gz
 
 MAX_BACKOFF = 24 * 3600
 BASE_BACKOFF = 60
@@ -75,27 +75,20 @@ def get_current_frozen_set() -> Set[str]:
 def load(path: Optional[str]) -> None:
     if not path or not os.path.exists(path):
         return
-    try:
-        with gzip.open(path, "rb") as f:
-            data = pickle.load(f)
-            if isinstance(data, dict):
-                for k, v in data.items():
-                    if k not in _frozen:
-                        _frozen[k] = v
-    except Exception:
-        pass
+    data = load_json_gz(path, {})
+    if not isinstance(data, dict):
+        return
+    for key, value in data.items():
+        if isinstance(key, str) and isinstance(value, dict) and key not in _frozen:
+            _frozen[key] = value
 
 
 def save(path: Optional[str]) -> None:
     if not path:
         return
     try:
-        dirp = os.path.dirname(path)
-        if dirp:
-            os.makedirs(dirp, exist_ok=True)
-        with gzip.open(path, "wb") as f:
-            pickle.dump(_frozen, f)
-    except Exception:
+        save_json_gz(path, _frozen)
+    except (OSError, TypeError, ValueError):
         pass
 
 

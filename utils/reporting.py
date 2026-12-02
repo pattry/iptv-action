@@ -38,14 +38,33 @@ _SENSITIVE_QUERY_KEY = re.compile(
     re.IGNORECASE,
 )
 _URL_IN_TEXT = re.compile(r"(?:https?|rtmp|rtsp)://[^\s，。；）)\]}]+", re.IGNORECASE)
+_MEDIA_EXTENSION = re.compile(
+    r"\.(?:m3u8?|txt|xml|gz|ts|mp4|flv|mkv|mp3|aac|jpg|jpeg|png|webp)$",
+    re.IGNORECASE,
+)
 _LEADING_DECORATIONS = (
     "⚡️", "⚡", "⚙️", "⚙", "🚧", "✅", "⚠️", "⚠", "🕒", "🥳", "🔍",
     "⛔", "🆗", "📊", "🆙", "🌐", "🚀", "❌", "🫥", "⬆️", "⬆", "📢",
 )
 
 
+def _redact_path(path: str) -> str:
+    segments = path.split("/")
+    for index, segment in enumerate(segments):
+        looks_like_token = (
+            len(segment) >= 8
+            or (len(segment) >= 6 and re.search(r"\d", segment) and re.search(r"[A-Za-z]", segment))
+        )
+        if not looks_like_token:
+            continue
+        is_media_name = index == len(segments) - 1 and _MEDIA_EXTENSION.search(segment)
+        if not is_media_name:
+            segments[index] = "***"
+    return "/".join(segments)
+
+
 def redact_url(value: str | None) -> str | None:
-    """Hide credentials and sensitive query values while preserving diagnostics."""
+    """Hide credentials and sensitive path/query values while preserving diagnostics."""
     if not value or not isinstance(value, str):
         return value
     try:
@@ -64,7 +83,7 @@ def redact_url(value: str | None) -> str | None:
             ],
             doseq=True,
         )
-        return urlunsplit((parts.scheme, netloc, parts.path, query, parts.fragment))
+        return urlunsplit((parts.scheme, netloc, _redact_path(parts.path), query, parts.fragment))
     except (TypeError, ValueError):
         return value
 

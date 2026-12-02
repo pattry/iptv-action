@@ -8,6 +8,7 @@ import shutil
 import socket
 import subprocess
 import sys
+import tempfile
 from dataclasses import dataclass
 from urllib.parse import urlsplit
 
@@ -1080,27 +1081,62 @@ class ConfigManager:
                     )
                 )
 
-            if self.config.getboolean("Settings", "open_rtmp", fallback=True):
-                ports = {
-                    "app_port": self.app_port,
-                    "service_port": self.service_port,
-                    "nginx_rtmp_port": self.nginx_rtmp_port,
-                }
-                duplicates = {
-                    port
-                    for port in ports.values()
-                    if list(ports.values()).count(port) > 1
-                }
-                for key, port in ports.items():
-                    if port in duplicates:
-                        issues.append(
-                            self._issue(
-                                "Settings",
-                                key,
-                                str(port),
-                                "开启 RTMP 时，内部 API、HTTP 服务和 RTMP 端口不能相同",
-                            )
+            mode = (self.config.get("Settings", "update_mode", fallback="interval") or "").strip()
+            times = (self.config.get("Settings", "update_times", fallback="") or "").strip()
+            if mode == "time" and not times:
+                issues.append(
+                    self._issue(
+                        "Settings",
+                        "update_times",
+                        times,
+                        "update_mode = time 时至少需要一个 HH:MM 时间点",
+                    )
+                )
+            if mode == "interval" and times:
+                interval_raw = (self.config.get("Settings", "update_interval", fallback="") or "").strip()
+                try:
+                    interval = float(interval_raw) if interval_raw else 0.0
+                except ValueError:
+                    interval = 0.0
+                if interval <= 0:
+                    issues.append(
+                        self._issue(
+                            "Settings",
+                            "update_interval",
+                            interval_raw,
+                            "update_mode = interval 且设置了 update_times 时，update_interval 必须大于 0",
                         )
+                    )
+
+            try:
+                open_rtmp = self.config.getboolean("Settings", "open_rtmp", fallback=True)
+            except ValueError:
+                open_rtmp = False
+            if open_rtmp:
+                try:
+                    ports = {
+                        "app_port": self.app_port,
+                        "service_port": self.service_port,
+                        "nginx_rtmp_port": self.nginx_rtmp_port,
+                    }
+                except (TypeError, ValueError):
+                    ports = None
+                if ports is not None:
+                    duplicates = {
+                        port
+                        for port in ports.values()
+                        if list(ports.values()).count(port) > 1
+                    }
+                    for key, port in ports.items():
+                        if port in duplicates:
+                            issues.append(
+                                self._issue(
+                                    "Settings",
+                                    key,
+                                    str(port),
+                                    "开启 RTMP 时，内部 API、HTTP 服务和 RTMP 端口不能相同",
+                                )
+                            )
 
         public_port = self._environ.get("PUBLIC_PORT")
         if public_port is not None:
@@ -1139,8 +1175,46 @@ class ConfigManager:
             user_config_dir = os.path.dirname(user_config_path)
             if user_config_dir:
                 os.makedirs(user_config_dir, exist_ok=True)
-        with open(user_config_path, "w", encoding="utf-8") as configfile:
-            self.config.write(configfile)
+        directory = os.path.dirname(user_config_path) or "."
+        fd, temporary = tempfile.mkstemp(
+            prefix=os.path.basename(user_config_path) + ".tmp.",
+            suffix=".ini",
+            dir=directory,
+        )
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as configfile:
+                self.config.write(configfile)
+            os.replace(temporary, user_config_path)
+        finally:
+            if os.path.exists(temporary):
+                try:
+                    os.unlink(temporary)
+                except OSError:
+                    pass
+
+    def save_values(self, values: dict[tuple[str, str], str]):
+        """Apply settings atomically, restoring the live config if validation fails."""
+        previous = {}
+        for section, key in values:
+            previous[(section, key)] = (
+                self.config.get(section, key, fallback=None),
+                self._sources.get((section, key)),
+            )
+        try:
+            for (section, key), value in values.items():
+                self.set(section, key, value)
+            self.save()
+        except Exception:
+            for (section, key), (old_value, old_source) in previous.items():
+                if old_value is None:
+                    self.config.remove_option(section, key)
+                else:
+                    self.config.set(section, key, old_value)
+                if old_source is None:
+                    self._sources.pop((section, key), None)
+                else:
+                    self._sources[(section, key)] = old_source
+            raise
 
     def copy(self, path="config"):
         """

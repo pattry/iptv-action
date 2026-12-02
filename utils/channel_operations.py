@@ -295,7 +295,7 @@ class ChannelOperations:
             finish_operation(self.db_path, operation_id, "failed", str(exc))
             raise
 
-    async def retest_channel(self, channel_key: str, progress=None) -> list[dict]:
+    async def retest_channel(self, channel_key: str, progress=None, publish: bool = True) -> list[dict]:
         operation_id = begin_operation(self.db_path, "retest_channel", "channel", channel_key)
         try:
             channel = get_channel(self.db_path, channel_key)
@@ -326,7 +326,7 @@ class ChannelOperations:
             tasks = [asyncio.create_task(test_one(index, row)) for index, row in enumerate(rows)]
             if tasks:
                 results = await asyncio.gather(*tasks)
-            self._resort_and_publish(channel_key)
+            self._resort_and_publish(channel_key, publish=publish)
             finish_operation(self.db_path, operation_id, "success")
             return results
         except asyncio.CancelledError:
@@ -343,9 +343,10 @@ class ChannelOperations:
             results = []
             total = len(channels)
             for index, channel in enumerate(channels):
-                results.extend(await self.retest_channel(channel["channel_key"]))
+                results.extend(await self.retest_channel(channel["channel_key"], publish=False))
                 if progress:
                     progress(index + 1, total, channel["name"])
+            self._publish_all()
             finish_operation(self.db_path, operation_id, "success")
             return results
         except asyncio.CancelledError:
@@ -355,7 +356,11 @@ class ChannelOperations:
             finish_operation(self.db_path, operation_id, "failed", str(exc))
             raise
 
-    def _resort_and_publish(self, channel_key: str):
+    def _publish_all(self):
+        snapshot = load_selected_snapshot(self.db_path)
+        write_channel_to_file(snapshot, ipv6=config.ipv6_support, skip_print=True, is_last=True)
+
+    def _resort_and_publish(self, channel_key: str, publish: bool = True):
         channel = get_channel(self.db_path, channel_key)
         rows = list_channel_results(self.db_path, channel_key)
         if not channel:
@@ -365,8 +370,8 @@ class ChannelOperations:
             selected = [row for row in rows if row.get("selected_rank") is not None]
             selected.sort(key=lambda row: row.get("selected_rank") or 0)
             set_channel_selection(self.db_path, channel_key, selected, mode="manual")
-            snapshot = load_selected_snapshot(self.db_path)
-            write_channel_to_file(snapshot, ipv6=config.ipv6_support, skip_print=True, is_last=True)
+            if publish:
+                self._publish_all()
             return
         base = defaultdict(lambda: defaultdict(list))
         tested = defaultdict(lambda: defaultdict(list))
@@ -382,5 +387,5 @@ class ChannelOperations:
         )
         selected = sorted_data.get(channel["category"], {}).get(channel["name"], [])
         set_channel_selection(self.db_path, channel_key, selected, mode="auto")
-        snapshot = load_selected_snapshot(self.db_path)
-        write_channel_to_file(snapshot, ipv6=config.ipv6_support, skip_print=True, is_last=True)
+        if publish:
+            self._publish_all()

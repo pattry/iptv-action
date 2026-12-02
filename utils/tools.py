@@ -750,10 +750,8 @@ def get_name_value(content, pattern, open_headers=False, check_value=True):
         }
         headers = {k: v for k, v in headers.items() if v}
         catchup = {k: v for k, v in catchup.items() if v}
-        if not open_headers and headers:
-            return
         item = {"name": name, "value": value, "catchup": catchup, "tvg_logo": attributes.get("tvglogo", "")}
-        if open_headers:
+        if open_headers and headers:
             item["headers"] = headers
         result.append(item)
 
@@ -1039,12 +1037,21 @@ def add_port_to_url(url: str, port: int) -> str:
     Add port to the url
     """
     parsed = urlparse(url)
-    netloc = parsed.netloc
-    if parsed.username and parsed.password:
-        netloc = f"{parsed.username}:{parsed.password}@{netloc}"
-    if port:
+    host = parsed.hostname or ""
+    if ":" in host and not host.startswith("["):
+        host = f"[{host}]"
+    userinfo = ""
+    if parsed.username:
+        userinfo = parsed.username
+        if parsed.password:
+            userinfo += f":{parsed.password}"
+        userinfo += "@"
+    netloc = f"{userinfo}{host}"
+    if parsed.port is not None:
+        netloc = f"{netloc}:{parsed.port}"
+    elif port:
         netloc = f"{netloc}:{port}"
-    new_url = urlunparse((
+    return urlunparse((
         parsed.scheme,
         netloc,
         parsed.path,
@@ -1052,7 +1059,6 @@ def add_port_to_url(url: str, port: int) -> str:
         parsed.query,
         parsed.fragment
     ))
-    return new_url
 
 
 def get_url_without_scheme(url: str) -> str:
@@ -1239,26 +1245,15 @@ def count_files_by_ext(
 
 
 def sanitize_filename_from_url(url: str, max_len: int = 200) -> str:
-    """
-    Create a filesystem-safe filename from a URL. Limits length and falls back to a hash when needed.
-    """
+    """Create a non-reversible, filesystem-safe filename for a source URL."""
+    digest = hashlib.sha256((url or "").encode("utf-8")).hexdigest()
     try:
-        if not url:
-            raise ValueError("empty url")
-        safe = unquote(url)
-        safe = re.sub(r'[<>:"/\\|?*]', '_', safe)
-        safe = re.sub(r'\s+', '_', safe)
-        safe = re.sub(r'_+', '_', safe)
-        safe = safe.strip('._')
-        if not safe:
-            raise ValueError("sanitized empty")
-        if len(safe) > max_len:
-            h = hashlib.sha256(url.encode('utf-8')).hexdigest()
-            keep = max_len - (1 + len(h))
-            safe = safe[:keep] + '_' + h
-        return safe
-    except Exception:
-        return hashlib.sha256((url or '').encode('utf-8')).hexdigest()
+        host = (urlparse(url).hostname or "source").strip(".")
+    except ValueError:
+        host = "source"
+    host = re.sub(r"[^A-Za-z0-9._-]+", "_", host)[:48] or "source"
+    name = f"{host}_{digest[:24]}"
+    return name[:max_len]
 
 
 def save_url_content(category: str, url: str, content: str) -> None:
@@ -1421,7 +1416,7 @@ def disable_urls_in_file(path: str, urls: Iterable[str]) -> dict[str, int]:
                 if match:
                     url = match.group("url").strip()
                     if url in target_urls:
-                        current["disabled"].append((indent, url))
+                        current["disabled"].append(raw.rstrip("\r\n"))
                         disabled_count += 1
                     else:
                         current["misc"].append(raw.rstrip("\r\n"))
@@ -1433,7 +1428,7 @@ def disable_urls_in_file(path: str, urls: Iterable[str]) -> dict[str, int]:
             if match:
                 url = match.group("url").strip()
                 if url in target_urls:
-                    current["disabled"].append((indent, url))
+                    current["disabled"].append(f"{indent}# {stripped}")
                     disabled_count += 1
                 else:
                     current["active"].append(raw.rstrip("\r\n"))
@@ -1457,7 +1452,7 @@ def disable_urls_in_file(path: str, urls: Iterable[str]) -> dict[str, int]:
                 if section_lines[-1] != "":
                     section_lines.append("")
 
-            section_lines.extend(f"{indent}# {url}" for indent, url in section["disabled"])
+            section_lines.extend(section["disabled"])
 
             cleaned_lines = []
             prev_blank = False

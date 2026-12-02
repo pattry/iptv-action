@@ -244,7 +244,7 @@ class ResultAggregator:
                     merged[cate][name] = list(vals)
 
         loop = asyncio.get_running_loop()
-        await loop.run_in_executor(
+        written = await loop.run_in_executor(
             None,
             write_channel_to_file,
             merged,
@@ -254,6 +254,8 @@ class ResultAggregator:
             is_last,
             self.reporter,
         )
+        if written is False:
+            raise RuntimeError("output files were not fully written")
 
         self.result = merged
         snapshot_tests = copy.deepcopy(self.test_results)

@@ -511,7 +511,6 @@ def sync_channel_snapshot(
                     for row in channel_rows
                 ],
             )
-            conn.execute("DELETE FROM channel_results")
             conn.executemany(
                 """
                 INSERT INTO channel_results(
@@ -519,9 +518,64 @@ def sync_channel_snapshot(
                     speed, delay, resolution, fps, video_codec, audio_codec, supply, valid,
                     test_status, error_type, selected_rank, tested_at, last_seen_at, extra_data
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(channel_key, result_key) DO UPDATE SET
+                    url=excluded.url,
+                    host=excluded.host,
+                    headers=excluded.headers,
+                    origin=excluded.origin,
+                    ipv_type=excluded.ipv_type,
+                    location=excluded.location,
+                    isp=excluded.isp,
+                    speed=CASE WHEN excluded.tested_at IS NULL AND channel_results.tested_at IS NOT NULL
+                               THEN channel_results.speed ELSE excluded.speed END,
+                    delay=CASE WHEN excluded.tested_at IS NULL AND channel_results.tested_at IS NOT NULL
+                               THEN channel_results.delay ELSE excluded.delay END,
+                    resolution=CASE WHEN excluded.tested_at IS NULL AND channel_results.tested_at IS NOT NULL
+                                    THEN channel_results.resolution ELSE excluded.resolution END,
+                    fps=CASE WHEN excluded.tested_at IS NULL AND channel_results.tested_at IS NOT NULL
+                             THEN channel_results.fps ELSE excluded.fps END,
+                    video_codec=CASE WHEN excluded.tested_at IS NULL AND channel_results.tested_at IS NOT NULL
+                                     THEN channel_results.video_codec ELSE excluded.video_codec END,
+                    audio_codec=CASE WHEN excluded.tested_at IS NULL AND channel_results.tested_at IS NOT NULL
+                                     THEN channel_results.audio_codec ELSE excluded.audio_codec END,
+                    supply=excluded.supply,
+                    valid=CASE WHEN excluded.tested_at IS NULL AND channel_results.tested_at IS NOT NULL
+                               THEN channel_results.valid ELSE excluded.valid END,
+                    test_status=CASE WHEN excluded.tested_at IS NULL AND channel_results.tested_at IS NOT NULL
+                                     THEN channel_results.test_status ELSE excluded.test_status END,
+                    error_type=CASE WHEN excluded.tested_at IS NULL AND channel_results.tested_at IS NOT NULL
+                                    THEN channel_results.error_type ELSE excluded.error_type END,
+                    selected_rank=CASE
+                        WHEN excluded.selected_rank IS NULL
+                             AND channel_results.selected_rank IS NOT NULL
+                             AND (SELECT selection_mode FROM channels WHERE channels.channel_key=channel_results.channel_key)='manual'
+                        THEN channel_results.selected_rank
+                        ELSE excluded.selected_rank
+                    END,
+                    tested_at=COALESCE(excluded.tested_at, channel_results.tested_at),
+                    last_seen_at=excluded.last_seen_at,
+                    extra_data=excluded.extra_data
                 """,
                 result_rows,
             )
+            conn.execute("CREATE TEMP TABLE IF NOT EXISTS _snapshot_result_keys"
+                         "(channel_key TEXT NOT NULL, result_key TEXT NOT NULL, PRIMARY KEY(channel_key, result_key))")
+            conn.execute("DELETE FROM _snapshot_result_keys")
+            conn.executemany(
+                "INSERT OR IGNORE INTO _snapshot_result_keys(channel_key, result_key) VALUES (?, ?)",
+                [(row[0], row[1]) for row in result_rows],
+            )
+            conn.execute(
+                """
+                DELETE FROM channel_results
+                WHERE NOT EXISTS (
+                    SELECT 1 FROM _snapshot_result_keys
+                    WHERE _snapshot_result_keys.channel_key=channel_results.channel_key
+                      AND _snapshot_result_keys.result_key=channel_results.result_key
+                )
+                """
+            )
+            conn.execute("DELETE FROM _snapshot_result_keys")
             if run_id:
                 conn.executemany(
                     """
