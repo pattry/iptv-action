@@ -15,7 +15,7 @@ rtmp {
         application hls {
             live on;
             hls on;
-            hls_path /tmp/hls;
+            hls_path ${HLS_PATH};
             hls_fragment 3s;
             hls_playlist_length 60;
             on_done    http://127.0.0.1:${APP_PORT}/on_done;
@@ -39,6 +39,9 @@ http {
 
         # This URL provides RTMP statistics in XML
         location /stat {
+            allow 127.0.0.1;
+            allow ::1;
+            deny all;
             rtmp_stat all;
 
             # Use this stylesheet to view XML as web page
@@ -46,7 +49,10 @@ http {
             rtmp_stat_stylesheet stat.xsl;
         }
 
-        location /stat.xsl {
+        location = /stat.xsl {
+            allow 127.0.0.1;
+            allow ::1;
+            deny all;
             # XML stylesheet to view RTMP stats.
             # Copy stat.xsl wherever you want
             # and put the full directory path here
@@ -54,7 +60,7 @@ http {
         }
 
         location ~ ^/hls/(.+)\.ts$ {
-            root /tmp;
+            root ${HLS_ROOT};
             types {
                 video/mp2t ts;
             }

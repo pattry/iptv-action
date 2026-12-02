@@ -1,9 +1,7 @@
 import asyncio
 import copy
 import datetime
-import gzip
 import os
-import pickle
 import threading
 from time import time
 from typing import Callable, Optional, Any
@@ -16,9 +14,11 @@ from updates.epg import get_epg
 from updates.epg.tools import write_to_xml, compress_to_gz
 from updates.subscribe import get_channels_by_subscribe_urls
 from utils.aggregator import ResultAggregator
+from utils.cache import load_json_gz, save_json_gz
 from utils.channel import get_channel_items, append_total_data, get_speed_test_status, test_speed
 from utils.channel_repository import finish_run, prune_stream_screenshots, start_run
 from utils.config import config
+from utils.console import configure_console
 from utils.i18n import t
 from utils.requests.async_tools import check_ipv6_support_async
 from utils.reporting import Reporter
@@ -132,19 +132,12 @@ class UpdateSource:
     def _load_cache(self) -> dict:
         if not (config.open_history and os.path.exists(constants.cache_path)):
             return {}
-        try:
-            with gzip.open(constants.cache_path, "rb") as f:
-                return pickle.load(f) or {}
-        except Exception:
-            return {}
+        data = load_json_gz(constants.cache_path, {})
+        return data if isinstance(data, dict) else {}
 
     def _save_cache(self, cache_result: dict):
         serializable = to_serializable(cache_result or {})
-        cache_dir = os.path.dirname(constants.cache_path)
-        if cache_dir:
-            os.makedirs(cache_dir, exist_ok=True)
-        with gzip.open(constants.cache_path, "wb") as f:
-            pickle.dump(serializable, f)
+        save_json_gz(constants.cache_path, serializable)
 
     # ----------------------------
     # stage 1: prepare
@@ -969,6 +962,7 @@ class UpdateSource:
 
 
 if __name__ == "__main__":
+    configure_console()
     info = get_version_info()
     cli_reporter = Reporter()
     cli_reporter.info(

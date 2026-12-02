@@ -27,11 +27,19 @@ else
   IPV6_HTTP_LISTEN=""
 fi
 
+HLS_PATH="${IPTV_API_HLS_DIR:-/tmp/hls}"
+HLS_ROOT="$(dirname "$HLS_PATH")"
+mkdir -p "$HLS_PATH"
+
 sed -e "s/\${APP_PORT}/${APP_PORT}/g" \
     -e "s/\${NGINX_HTTP_PORT}/${NGINX_HTTP_PORT}/g" \
     -e "s/\${NGINX_RTMP_PORT}/${NGINX_RTMP_PORT}/g" \
+    -e "s|\${HLS_PATH}|${HLS_PATH}|g" \
+    -e "s|\${HLS_ROOT}|${HLS_ROOT}|g" \
     -e "s|\${IPV6_HTTP_LISTEN}|${IPV6_HTTP_LISTEN}|g" \
     /etc/nginx/nginx.conf.template > /etc/nginx/nginx.conf
+
+nginx -t
 
 nginx -g 'daemon off;' &
 
