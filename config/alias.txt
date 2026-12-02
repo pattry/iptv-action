@@ -103,7 +103,6 @@ CETV4,CETV-4HD,CETV-4中国教育4,中国教育4,中国教育四台
 三沙卫视,三沙卫视4K,三沙台,三沙卫视HD,三沙卫视高清
 大湾区卫视,大湾区卫视4K,大湾卫视,南方卫视,大湾区卫视HD,大湾区卫视高清
 苏州4K,苏州4K超高清
-广州南国都市4K,广州南国都市4K超高清,南国都市4K
 嘉佳卡通,嘉佳卡通4K,嘉佳卡通HD,嘉佳卡通高清
 山东教育,山东教育4K,山东教育HD,山东教育高清
 河南都市,河南都市4K,河南都市HD,河南都市高清
@@ -122,16 +121,11 @@ CETV4,CETV-4HD,CETV-4中国教育4,中国教育4,中国教育四台
 广东体育,广东体育4K,广东体育台,广东体育HD,广东体育高清,re:(?i)^\s*(广东体育|廣東體育|广东体育台|廣東體育HD)[\s\S]*$
 广州综合,广州综合4K,广州综合台,广州综合HD,广州综合高清
 广州新闻,广州新闻4K,广州新闻台,广州新闻HD,广州新闻高清
-广州南国都市,广州南国都市4K,南国都市,广州南国都市HD,广州南国都市高清
+广州南国都市,广州南国都市4K,南国都市,广州南国都市HD,广州南国都市高清,广州南国都市4K超高清,南国都市4K
 海峡卫视,海峡卫视4K,海峡台,海峡卫视HD,海峡卫视高清
 astroFootball,re:(?i)^\s*[Aa]stro[-\s_]*Football[\s\S]*$
-足球频道,re:(?i)^\s*足球频道[\s\S]*$
 五星体育,五星体育台,re:(?i)^\s*五星体育(台|HD)?[\s\S]*$
 劲爆体育,re:(?i)^\s*(劲爆体育|勁爆體育)[\s\S]*$
-爱尔达体育1,re:(?i)^\s*(爱尔达体育[-\s_]*1|愛爾達體育[-\s_]*1|ELTA体育1|ELTA體育1)[\s\S]*$,愛爾達體育 一,re:(?i)^\s*ELTA[-\s_]*體育[-\s_]*1[\s\S]*$
-爱尔达体育2,re:(?i)^\s*(爱尔达体育[-\s_]*2|愛爾達體育[-\s_]*2|ELTA体育2|ELTA體育2)[\s\S]*$,愛爾達體育 二,re:(?i)^\s*ELTA[-\s_]*體育[-\s_]*2[\s\S]*$
-爱尔达体育3,re:(?i)^\s*(爱尔达体育[-\s_]*3|愛爾達體育[-\s_]*3|ELTA体育3|ELTA體育3)[\s\S]*$,愛爾達體育 三,re:(?i)^\s*ELTA[-\s_]*體育[-\s_]*3[\s\S]*$
-爱尔达体育4,愛爾達體育 四,re:(?i)^\s*ELTA[-\s_]*體育[-\s_]*4[\s\S]*$
 DAZN-体育,re:(?i)^\s*DAZN[-\s_]*体育[\s\S]*$
 momo'tv,re:(?i)^\s*momo'?tv[\s\S]*$
 辽宁体育,re:(?i)^\s*(辽宁体育|遼寧體育|辽宁体育台)[\s\S]*$
@@ -156,11 +150,6 @@ Big3专场,re:(?i)^\s*Big3专场[\s\S]*$
 瑜伽专场,re:(?i)^\s*瑜伽专场[\s\S]*$
 棒球专场,re:(?i)^\s*棒球专场[\s\S]*$
 扇耳光专场,re:(?i)^\s*扇耳光专场[\s\S]*$
-睛彩竞技,re:(?i)^\s*睛彩竞技[\s\S]*$,睛彩竞技「Relay」
-睛彩篮球,re:(?i)^\s*睛彩篮球(?![2-9])[\s\S]*$,睛彩篮球「Relay」
-睛彩篮球2,re:(?i)^\s*睛彩篮球[-\s_]*2[\s\S]*$
-睛彩篮球3,re:(?i)^\s*睛彩篮球[-\s_]*3[\s\S]*$
-睛彩羽毛球,re:(?i)^\s*睛彩羽毛球[\s\S]*$
 篮球资讯,re:(?i)^\s*篮球资讯[\s\S]*$
 斗鱼体育1,re:(?i)^\s*斗鱼体育[-\s_]*1[\s\S]*$
 斗鱼体育2,re:(?i)^\s*斗鱼体育[-\s_]*2[\s\S]*$
@@ -170,12 +159,8 @@ ELEVEN体育,re:(?i)^\s*ELEVEN体育(?![1-9])[\s\S]*$
 ELEVEN体育1,re:(?i)^\s*ELEVEN体育[-\s_]*1[\s\S]*$
 ELEVEN体育2,re:(?i)^\s*ELEVEN体育[-\s_]*2[\s\S]*$
 FIFA World Cup CH01,re:(?i)^\s*FIFA[-\s_]*World[-\s_]*Cup[\s\S]*$
-Z,re:(?i)^\s*Z频道[\s\S]*$
-NBA,re:(?i)^\s*NBA[\s\S]*$
 TVB 18 台,re:(?i)^\s*TVB[-\s_]*18[\s\S]*$
 NOW  Prime(多音轨),re:(?i)^\s*NOW[-\s_]*Prime[\s\S]*$,Now Prime
-四海钓鱼,re:(?i)^\s*四海钓鱼[\s\S]*$
-北京体育,re:(?i)^\s*北京体育[\s\S]*$
 時尚運動X,re:(?i)^\s*(时尚运动X|時尚運動X)[\s\S]*$
 智林體育,re:(?i)^\s*(智林体育|智林體育|智林体育台|智林體育台)[\s\S]*$
 博斯魅力,re:(?i)^\s*(博斯魅力|博斯魅力台)[\s\S]*$
@@ -192,10 +177,10 @@ ELTA體育MAX5台,re:(?i)^\s*ELTA[-\s_]*體育[-\s_]*MAX[-\s_]*5[\s\S]*$,ELTA体
 ELTA體育MAX6台,re:(?i)^\s*ELTA[-\s_]*體育[-\s_]*MAX[-\s_]*6[\s\S]*$,ELTA体育MAX6
 ELTA體育MAX7台,re:(?i)^\s*ELTA[-\s_]*體育[-\s_]*MAX[-\s_]*7[\s\S]*$,ELTA体育MAX7
 ELTA體育MAX8台,re:(?i)^\s*ELTA[-\s_]*體育[-\s_]*MAX[-\s_]*8[\s\S]*$,ELTA体育MAX8
-ELTA體育台1(多音轨),re:(?i)^\s*ELTA[-\s_]*體育[-\s_]*1[\s\S]*$,ELTA体育1,爱尔达体育1
-ELTA體育台2(多音轨),re:(?i)^\s*ELTA[-\s_]*體育[-\s_]*2[\s\S]*$,ELTA体育2,爱尔达体育2
-ELTA體育台3(多音轨),re:(?i)^\s*ELTA[-\s_]*體育[-\s_]*3[\s\S]*$,ELTA体育3,爱尔达体育3
-ELTA體育台4(多音轨),re:(?i)^\s*ELTA[-\s_]*體育[-\s_]*4[\s\S]*$,ELTA体育4,爱尔达体育4
+ELTA體育台1(多音轨),re:(?i)^\s*ELTA[-\s_]*體育[-\s_]*1[\s\S]*$,ELTA体育1,爱尔达体育1,re:(?i)^\s*(爱尔达体育[-\s_]*1|愛爾達體育[-\s_]*1|ELTA体育1|ELTA體育1)[\s\S]*$,愛爾達體育 一
+ELTA體育台2(多音轨),re:(?i)^\s*ELTA[-\s_]*體育[-\s_]*2[\s\S]*$,ELTA体育2,爱尔达体育2,re:(?i)^\s*(爱尔达体育[-\s_]*2|愛爾達體育[-\s_]*2|ELTA体育2|ELTA體育2)[\s\S]*$,愛爾達體育 二
+ELTA體育台3(多音轨),re:(?i)^\s*ELTA[-\s_]*體育[-\s_]*3[\s\S]*$,ELTA体育3,爱尔达体育3,re:(?i)^\s*(爱尔达体育[-\s_]*3|愛爾達體育[-\s_]*3|ELTA体育3|ELTA體育3)[\s\S]*$,愛爾達體育 三
+ELTA體育台4(多音轨),re:(?i)^\s*ELTA[-\s_]*體育[-\s_]*4[\s\S]*$,ELTA体育4,爱尔达体育4,愛爾達體育 四
 博斯高球一台,re:(?i)^\s*(博斯高球1|博斯高球一台|博斯高球一)[\s\S]*$
 博斯高球二台,re:(?i)^\s*(博斯高球2|博斯高球二台|博斯高球二)[\s\S]*$
 博斯無限一台,re:(?i)^\s*(博斯无限1|博斯無限1|博斯无限一台|博斯無限一台)[\s\S]*$
@@ -249,8 +234,6 @@ Fight Sports,re:(?i)^\s*Fight[-\s_]*Sports[\s\S]*$,FIGHT SPORTS
 Beinsports 1,re:(?i)^\s*(Bein\s*Sports\s*1|beIN\s*Sports\s*1)[\s\S]*$,beIN Sports 1
 Beinsports 2,re:(?i)^\s*(Bein\s*Sports\s*2|beIN\s*Sports\s*2)[\s\S]*$,beIN Sports 2
 Beinsports 3,re:(?i)^\s*(Bein\s*Sports\s*3|beIN\s*Sports\s*3)[\s\S]*$,beIN Sports 3
-Beinsports 4,beIN Sports 4
-Beinsports 5,beIN Sports 5
 TNTSports 1,re:(?i)^\s*TNT\s*Sports\s*1[\s\S]*$,TNT Sport 1
 TNTSports 2,re:(?i)^\s*TNT\s*Sports\s*2[\s\S]*$,TNT Sport 2
 TNTSports 3,re:(?i)^\s*TNT\s*Sports\s*3[\s\S]*$,TNT Sport 3
@@ -321,9 +304,7 @@ TVB翡翠劇集,TVB翡翠剧集
 无线新闻,无线新闻台,無線新聞,無線新聞台,無綫新聞台「3小时回看」
 TVB娱乐新闻台,TVB娱乐新闻,TVB娛樂新聞,TVB娛樂新聞台
 TVB星河,TVB星河台
-TVB星河3,TVB星河3
-TVB亚洲武侠,TVB亞洲武俠
-亚洲武侠,亞洲武俠
+TVB亚洲武侠,TVB亞洲武俠,亞洲武俠
 TVB黄金华剧,TVB黃金華劇,TVB黃金華劇
 黄金华剧台(WebVTT字幕),黄金华剧(WebVTT字幕),黃金華劇(WebVTT字幕),黃金華劇台(WebVTT字幕),黃金華劇台「WebVTT字幕」
 千禧经典台,千禧经典,千禧經典,千禧經典台
@@ -391,7 +372,6 @@ ROCK Action,ROCK_Action
 采昌影剧,采昌影劇,采昌影剧台,采昌影劇台
 影迷数位电影,影迷數位電影台,影迷數位電影,影迷数位电影台
 AXN,Axn,Axn HD,AXN HD
-AMC電影台,amc电影,amc電影,amc电影台,amc電影台,AMC,AMC Europe
 BritBox Mysteries UK,BritBox Mysteries,BritBoxMysteriesUK
 CinemaWorld,Cinema World
 Cinemax Hits,CinemaxHits
@@ -414,7 +394,7 @@ Mega Cine TV,MegaCine TV,MegaCineTV
 Movies Action,Movies Action
 Movies Thriller,Movies Thriller
 MGM Present,MGMPresent
-My Cinema Europe,MCE 我的歐洲電影
+My Cinema Europe,MCE 我的歐洲電影,re:(?i)^\s*MCE[\s\S]*$
 OuterSphere,Outer Sphere
 Sony Movies,Sony Movies
 Universal Action,UniversalAction
@@ -425,7 +405,6 @@ TVBS精采,TVBS精采台,TVBS精彩台
 TVBS欢乐,TVBS歡樂,TVBS欢乐台,TVBS歡樂台
 TVBS综艺,TVBS綜藝,TVBS综艺台,TVBS綜藝台
 TVBS台剧,TVBS台劇,TVBS台剧台,TVBS台劇台
-TVBS综合,TVBS综合台
 八大综艺,八大綜藝,八大综艺台,八大綜藝台
 八大精彩,八大精彩台
 三立综合,三立綜合,三立综合台,三立綜合台
@@ -441,17 +420,14 @@ LIVE三立,LIVE三立
 华视教育体育文化,華視教育體育文化
 民视新闻,民視新聞,民视新闻台,民視新聞台
 民视,民視
-民视第一,民視第一,民視第一台,民视第一台
 民视台湾,民視台灣,民视台湾台,民視台灣台
 民视综艺,民視綜藝,民视综艺台,民視綜藝台
 民视影剧,民視影劇,民视影剧台,民視影劇台
 台视新闻,台視新聞,台视新闻台,台視新聞台
-台視,台视,台視「Relay」
 台视综合,台視綜合,台视综合台,台視綜合台,臺視綜合,臺視綜合台
 台视财经,台視財經,台视财经台,台視財經台
 公视,公視
 公视台语,公視台語,公视台语台,公視台語台
-PTSxs,PTSxs
 公视戏剧,公視戲劇,公视戏剧台,公視戲劇台
 寰宇新闻,寰宇新聞,寰宇新闻台,寰宇新聞台,寰宇新闻台湾,寰宇新聞台灣,寰宇新闻台湾台,寰宇新聞台灣台
 镜电视新闻,鏡電視新聞,镜电视新闻台,鏡電視新聞台
@@ -481,15 +457,11 @@ LiveABC互动英语频道,LiveABC互動英語頻道
 甄子丹,re:(?i)^\s*甄子丹[\s\S]*$
 洪金宝,re:(?i)^\s*(洪金宝|洪金寶)[\s\S]*$
 邵氏电影,re:(?i)^\s*(邵氏电影|邵氏電影)[\s\S]*$
-功夫台,re:(?i)^\s*(功夫台|功夫臺|TVB功夫台|TVB[-\s_]*功夫台)[\s\S]*$,TVB 功夫台
-MCE,re:(?i)^\s*MCE[\s\S]*$,MCE 我的歐洲電影
 ZOOMOO,re:(?i)^\s*ZOOMOO[\s\S]*$
 广东少儿,re:(?i)^\s*(广东少儿|廣東少兒|广东少儿台|廣東少兒台)[\s\S]*$
 山东少儿,re:(?i)^\s*(山东少儿|山東少兒|山东少儿台|山東少兒台)[\s\S]*$
 Boomerang,re:(?i)^\s*Boomerang[\s\S]*$
 DisneyJunior,re:(?i)^\s*(Disney\s*Junior|迪士尼少儿)[\s\S]*$
-空中英語教室,re:(?i)^\s*(空中英语教室|空中英語教室)[\s\S]*$
-ELTV生活英語台,re:(?i)^\s*(ELTV生活英语台|ELTV生活英語台|ELTV生活英语|ELTV生活英語)[\s\S]*$
 KroneHitTV,KroneHitTV
 DeluxeMusic,DeluxeMusic
 TRACEUrban,TRACEUrban
@@ -509,12 +481,8 @@ FashionBox,Fashion Box
 World Fashion,WorldFashion
 CGTNDocumentary,re:(?i)^\s*CGTN\s*Documentary[\s\S]*$
 RTDocumentary,re:(?i)^\s*RT\s*Documentary[\s\S]*$
-动物星球,re:(?i)^\s*(动物星球|動物星球|Animal Planet)[\s\S]*$,動物星球「Relay」
 動物星球,re:(?i)^\s*(动物星球|動物星球|Animal Planet)[\s\S]*$,動物星球「Relay」
-BBCEarth,re:(?i)^\s*(BBC\s*Earth|BBC地球)[\s\S]*$,BBC Earth
-BBC Earth,re:(?i)^\s*BBC\s*Earth[\s\S]*$
-LoveNature 4K,re:(?i)^\s*Love\s*Nature[\s\S]*$
-LOVE NATURE,re:(?i)^\s*LOVE\s*NATURE[\s\S]*$,Love Nature
+BBCEarth,re:(?i)^\s*(BBC\s*Earth|BBC地球)[\s\S]*$,BBC Earth,re:(?i)^\s*BBC\s*Earth[\s\S]*$
 WildEarth,re:(?i)^\s*Wild\s*Earth[\s\S]*$
 History,re:(?i)^\s*History[\s\S]*$,历史频道
 Discovery,re:(?i)^\s*Discovery[\s\S]*$
@@ -552,7 +520,6 @@ Lifetime,re:(?i)^\s*Lifetime[\s\S]*$
 PET CLUB TV,re:(?i)^\s*PET\s*CLUB\s*TV[\s\S]*$
 Travel Channel,re:(?i)^\s*Travel\s*Channel[\s\S]*$
 Global Trekker,re:(?i)^\s*Global\s*Trekker[\s\S]*$
-BBC Lifestyle HD,re:(?i)^\s*BBC\s*Lifestyle[\s\S]*$
 国家地理,re:(?i)^\s*(国家地理|National Geographic)[\s\S]*$
 动物世界,re:(?i)^\s*动物世界[\s\S]*$
 蜥蜴世界,re:(?i)^\s*蜥蜴世界[\s\S]*$
@@ -1108,8 +1075,149 @@ Storm憋大招,re:(?i)^\s*Storm憋大招[\s\S]*$
 特派先锋出击,re:(?i)^\s*特派先锋[\s\S]*$
 冬去春来,re:(?i)^\s*冬去春来[\s\S]*$
 24H地下交通站全,re:(?i)^\s*24H地下交通站[\s\S]*$
-BBC Lifestyle,BBC Life style
+BBC Lifestyle,BBC Life style,re:(?i)^\s*BBC\s*Lifestyle[\s\S]*$
 CM+(多音轨),CM+(多音轨)
 MTV(IN),MTV(IN)
 
 
+AMC电影台,amc电影,amc電影,amc电影台,amc電影台,AMC,AMC Europe
+TVBS,TVBS综合台
+民视第一台,民視第一,民視第一台,民视第一台
+台视,台视,台視「Relay」
+PTS XS,PTSxs
+TVB功夫台,re:(?i)^\s*(功夫台|功夫臺|TVB功夫台|TVB[-\s_]*功夫台)[\s\S]*$,TVB 功夫台
+空中英语教室,re:(?i)^\s*(空中英语教室|空中英語教室)[\s\S]*$
+ELTV生活英语,re:(?i)^\s*(ELTV生活英语台|ELTV生活英語台|ELTV生活英语|ELTV生活英語)[\s\S]*$
+LoveNature,re:(?i)^\s*Love\s*Nature[\s\S]*$,re:(?i)^\s*LOVE\s*NATURE[\s\S]*$,Love Nature
+
+# 以下为 demo.txt 中存在、alias.txt 原先缺失的频道（自映射，保持两边名称一致）
+非凡新闻,非凡新闻
+AMC电影,AMC电影
+Blokbaster,Blokbaster
+FX Movie Channel,FX Movie Channel
+Gravitas Movies,Gravitas Movies
+Home plus,Home plus
+MyTime Movie Network,MyTime Movie Network
+MovieSphere AU,MovieSphere AU
+MovieSphere UK,MovieSphere UK
+MovieSphere Gold WFXT,MovieSphere Gold WFXT
+Sony One Favoris,Sony One Favoris
+Sony One Hits Action,Sony One Hits Action
+The Movie Channel Xtra,The Movie Channel Xtra
+经典電影,经典電影
+精选动漫,精选动漫
+卡酷少儿,卡酷少儿
+NICKELODEON,NICKELODEON
+NICKJR.,NICKJR.
+DuckTV,DuckTV
+CN卡通,CN卡通
+东森幼幼,东森幼幼
+TVB 兒童,TVB 兒童
+Wild Tv,Wild Tv
+Outdoor channel,Outdoor channel
+CCTV記錄,CCTV記錄
+上海南浦大桥,上海南浦大桥
+江苏-无锡鼋头渚赏樱阁,江苏-无锡鼋头渚赏樱阁
+江苏-徐州云龙湖观景台西,江苏-徐州云龙湖观景台西
+浙江-普陀山,浙江-普陀山
+浙江-乌镇全景,浙江-乌镇全景
+湖南张家界水绕四门,湖南张家界水绕四门
+湖南张家界将军列队,湖南张家界将军列队
+湖南张家界迷魂台,湖南张家界迷魂台
+湖南张家界宝峰湖,湖南张家界宝峰湖
+湖南张家界御笔峰,湖南张家界御笔峰
+湖南张家界天门山西线玻璃栈道,湖南张家界天门山西线玻璃栈道
+四川峨眉山云海日出,四川峨眉山云海日出
+四川峨眉山远眺贡嘎雪山,四川峨眉山远眺贡嘎雪山
+四川峨眉山普贤菩萨铜像,四川峨眉山普贤菩萨铜像
+四川峨眉山远眺万佛顶,四川峨眉山远眺万佛顶
+新疆天山(定海神针),新疆天山(定海神针)
+新疆天山(马牙山),新疆天山(马牙山)
+新疆天山(灯杆山),新疆天山(灯杆山)
+厦门鼓浪屿,厦门鼓浪屿
+广西玉林大容山莲花山顶,广西玉林大容山莲花山顶
+八里沟风景区桃花湾瀑布,八里沟风景区桃花湾瀑布
+八里沟风景区天界山玻璃栈道,八里沟风景区天界山玻璃栈道
+安徽池州九华山风景区九华山,安徽池州九华山风景区九华山
+安徽池州九华山风景区花台,安徽池州九华山风景区花台
+江苏徐州云龙湖风景区云龙山观景台西,江苏徐州云龙湖风景区云龙山观景台西
+南京玄武湖公园,南京玄武湖公园
+云南丽江玉龙雪山,云南丽江玉龙雪山
+云南丽江蓝月谷,云南丽江蓝月谷
+云南丽江玉龙雪山草甸,云南丽江玉龙雪山草甸
+云南丽江冰川,云南丽江冰川
+云南丽江印象实景,云南丽江印象实景
+江苏南京牛首山,江苏南京牛首山
+福建漳州醉美沙滩翡翠湾,福建漳州醉美沙滩翡翠湾
+普陀山,普陀山
+浙江舟山东极岛,浙江舟山东极岛
+四川四姑娘山隆珠措,四川四姑娘山隆珠措
+丽江古城大研花巷观景,丽江古城大研花巷观景
+丽江古城大水车,丽江古城大水车
+丽江古城万古楼遥望玉龙雪山,丽江古城万古楼遥望玉龙雪山
+狮子山鸟瞰丽江古城,狮子山鸟瞰丽江古城
+雪乡梦幻家园,雪乡梦幻家园
+雪乡大石碑,雪乡大石碑
+乌镇蓝印花布,乌镇蓝印花布
+乌镇西市河,乌镇西市河
+乌镇龙形田,乌镇龙形田
+乌镇全景,乌镇全景
+凤凰古城南华山,凤凰古城南华山
+凤凰古城东关门,凤凰古城东关门
+黄花城水长城01,黄花城水长城01
+黄花城水长城02,黄花城水长城02
+黄花城水长城03,黄花城水长城03
+鸣沙山,鸣沙山
+月牙泉,月牙泉
+五彩池,五彩池
+黄龙,黄龙
+望乡台,望乡台
+泰山主峰,泰山主峰
+泰山大观峰,泰山大观峰
+泰山玉皇顶,泰山玉皇顶
+泰山十八盘,泰山十八盘
+泰山望人松,泰山望人松
+泰山南天门,泰山南天门
+泰山白云亭悬崖,泰山白云亭悬崖
+泰山太平岭,泰山太平岭
+泰山碧霞祠,泰山碧霞祠
+黄山卧云峰,黄山卧云峰
+黄山始信新道,黄山始信新道
+黄山排云亭,黄山排云亭
+黄山飞来石,黄山飞来石
+黄山,黄山
+陕西洋县国宝朱鹮02,陕西洋县国宝朱鹮02
+陕西洋县国宝朱鹮03,陕西洋县国宝朱鹮03
+安徽黟县西递牌坊,安徽黟县西递牌坊
+安徽黟县芦村远眺,安徽黟县芦村远眺
+中央电视塔东,中央电视塔东
+中央电视塔南,中央电视塔南
+恒山悬空寺全景,恒山悬空寺全景
+黄果树六角亭瀑布,黄果树六角亭瀑布
+天涯石,天涯石
+六盘山红军长征景区,六盘山红军长征景区
+贵州省兴义市万峰林,贵州省兴义市万峰林
+云南大理崇圣寺三塔中景,云南大理崇圣寺三塔中景
+云南大理崇圣寺三塔远景,云南大理崇圣寺三塔远景
+广西桂林漓江景区,广西桂林漓江景区
+青岛崂山双福,青岛崂山双福
+青岛崂山八水河,青岛崂山八水河
+张掖七彩丹霞,张掖七彩丹霞
+都江堰鱼嘴,都江堰鱼嘴
+乐山大佛全景,乐山大佛全景
+福建武夷山玉女峰,福建武夷山玉女峰
+NOW星影台,NOW星影台
+NOW爆谷台,NOW爆谷台
+无线新闻台,无线新闻台
+DreamWorks 梦工厂动画,DreamWorks 梦工厂动画
+Astro Football,Astro Football
+TNT Sports 1,TNT Sports 1
+JSPORTS 1,JSPORTS 1
+Sky Tennis+,Sky Tennis+
+momo TV,momo TV
+HBO原创,HBO原创
+HBO强档,HBO强档
+HBO家庭,HBO家庭
+HITS now,HITS now
+天映頻道(SG),天映頻道(SG)
+BBC News,BBC News
