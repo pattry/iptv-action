@@ -25,6 +25,13 @@ class ReportingTests(unittest.TestCase):
         self.assertEqual(query["key"], ["***"])
         self.assertEqual(query["quality"], ["hd"])
 
+    def test_redact_url_hides_long_path_tokens(self):
+        redacted = redact_url(
+            "https://iptv.example.com/sub/JRTpy7FfgNKk/playlist.m3u8?x=1"
+        )
+        self.assertNotIn("JRTpy7FfgNKk", redacted)
+        self.assertIn("/sub/***/playlist.m3u8", redacted)
+
     def test_reporter_emits_plain_events_and_progress_without_control_codes(self):
         stream = io.StringIO()
         events = []

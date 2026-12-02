@@ -307,6 +307,27 @@ open_speed_test = True
         )
         self.assertEqual(explicit.speed_test_mode, "manual")
 
+    def test_invalid_port_returns_validation_error_instead_of_value_error(self):
+        with self.assertRaises(ConfigValidationError) as raised:
+            self._manager(
+                """\
+[Settings]
+app_port = abc
+"""
+            )
+        self.assertIn("app_port = 'abc'", str(raised.exception))
+
+    def test_save_values_restores_live_config_when_validation_fails(self):
+        manager, _, _ = self._manager(
+            """\
+[Settings]
+open_update = True
+"""
+        )
+        with self.assertRaises(ConfigValidationError):
+            manager.save_values({("Settings", "open_update"): "Ture"})
+        self.assertTrue(manager.open_update)
+
     def test_save_validates_before_overwriting_user_config(self):
         manager, _, user_path = self._manager(
             """\
