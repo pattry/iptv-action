@@ -390,7 +390,7 @@ HITSnow,HITS now
 HitsMovies,Hits Movies
 Hallmark Movies&More,Hallmark Movies&More
 KinoHit,Kino Hit
-MovieSphere,re:(?i)^\s*MovieSphere[\s\S]*$
+MovieSphere,re:(?i)^\s*MovieSphere(?![\s_-]*(?:AU|UK|Gold|WFXT))[\s\S]*$
 MovieSphere AU,MovieSphere AU
 MovieSphere UK,MovieSphere UK
 MovieSphere Gold WFXT,MovieSphere Gold WFXT
