@@ -6,45 +6,45 @@
 # Aliases support regex matching. Aliases starting with re: are recognized as regular expressions, e\.g\. CCTV-1,re:(?i)^\s*CCTV[-\s_]*0?1(?![0-9Kk+])[\s\S]*$
 
 
-CCTV1,CCTV-1HD,CCTV-1,CCTV-1综合,CCTV 1 綜合「Relay」
-CCTV2,CCTV-2HD,CCTV-2,CCTV-2财经,CCTV 2 財經「Relay」
-CCTV3,CCTV-3HD,CCTV-3,CCTV-3综艺,CCTV 3 綜藝「Relay」
-CCTV4,CCTV-4HD,CCTV-4,CCTV-4中文国际,CCTV 4 中文國際「Relay」
-CCTV5,CCTV-5,CCTV-5HD,CCTV5HD,CCTV-5体育,CCTV 5 體育「Relay」
+CCTV1,CCTV-1HD,CCTV-1,CCTV-1综合,CCTV 1 綜合「Relay」,CCTV-1 HD
+CCTV2,CCTV-2HD,CCTV-2,CCTV-2财经,CCTV 2 財經「Relay」,CCTV-2 HD
+CCTV3,CCTV-3HD,CCTV-3,CCTV-3综艺,CCTV 3 綜藝「Relay」,CCTV-3 HD
+CCTV4,CCTV-4HD,CCTV-4,CCTV-4中文国际,CCTV 4 中文國際「Relay」,CCTV-4 HD
+CCTV5,CCTV-5,CCTV-5HD,CCTV5HD,CCTV-5体育,CCTV 5 體育「Relay」,CCTV-5 HD
 CCTV5+,CCTV-5+,CCTV-5+HD,CCTV5+HD,CCTV-5+体育赛事,CCTV 5+ 體育賽事「Relay」
-CCTV6,CCTV-6HD,CCTV-6,CCTV-6电影,CCTV 6 電影「Relay」
-CCTV7,CCTV-7HD,CCTV-7,CCTV-7国防军事,CCTV 7 國防軍事「Relay」
-CCTV8,CCTV-8HD,CCTV-8,CCTV-8电视剧,CCTV 8 電視劇「Relay」
-CCTV9,CCTV-9HD,CCTV-9,CCTV-9纪录,CCTV 9 記錄「Relay」
-CCTV10,CCTV-10HD,CCTV-10,CCTV-10科教,CCTV 10 科教「Relay」
-CCTV11,CCTV-11HD,CCTV-11,CCTV-11戏曲,CCTV 11 戲曲「Relay」
-CCTV12,CCTV-12HD,CCTV-12,CCTV-12社会与法,CCTV 12 社會與法「Relay」
-CCTV13,CCTV-13HD,CCTV-13,CCTV-13新闻,CCTV 13 新聞「Relay」
-CCTV14,CCTV-14HD,CCTV-14,CCTV-14少儿,CCTV 14 少兒「Relay」
-CCTV15,CCTV-15HD,CCTV-15,CCTV-15音乐,CCTV 15 音樂「Relay」
-CCTV16,CCTV-16HD,CCTV-16,CCTV16HD,CCTV-16奥运,CCTV-16奥林匹克,CCTV 16 奧林匹克「Relay」
-CCTV17,CCTV-17HD,CCTV-17,CCTV-17农业农村,CCTV 17 農村農業「Relay」
+CCTV6,CCTV-6HD,CCTV-6,CCTV-6电影,CCTV 6 電影「Relay」,CCTV-6 HD
+CCTV7,CCTV-7HD,CCTV-7,CCTV-7国防军事,CCTV 7 國防軍事「Relay」,CCTV-7 HD
+CCTV8,CCTV-8HD,CCTV-8,CCTV-8电视剧,CCTV 8 電視劇「Relay」,CCTV-8 HD
+CCTV9,CCTV-9HD,CCTV-9,CCTV-9纪录,CCTV 9 記錄「Relay」,CCTV-9 HD
+CCTV10,CCTV-10HD,CCTV-10,CCTV-10科教,CCTV 10 科教「Relay」,CCTV-10 HD
+CCTV11,CCTV-11HD,CCTV-11,CCTV-11戏曲,CCTV 11 戲曲「Relay」,CCTV-11 HD
+CCTV12,CCTV-12HD,CCTV-12,CCTV-12社会与法,CCTV 12 社會與法「Relay」,CCTV-12 HD
+CCTV13,CCTV-13HD,CCTV-13,CCTV-13新闻,CCTV 13 新聞「Relay」,CCTV-13 HD
+CCTV14,CCTV-14HD,CCTV-14,CCTV-14少儿,CCTV 14 少兒「Relay」,CCTV-14 HD
+CCTV15,CCTV-15HD,CCTV-15,CCTV-15音乐,CCTV 15 音樂「Relay」,CCTV-15 HD
+CCTV16,CCTV-16HD,CCTV-16,CCTV16HD,CCTV-16奥运,CCTV-16奥林匹克,CCTV 16 奧林匹克「Relay」,CCTV-16 HD
+CCTV17,CCTV-17HD,CCTV-17,CCTV-17农业农村,CCTV 17 農村農業「Relay」,CCTV-17 HD
 CCTV4K,CCTV-4KHD,CCTV-4K超高清
 CCTV8K,CCTV-8KHD,CCTV-8K超高清
 CHC家庭影院,CHC-家庭影院HD,CHC家庭影院高清
-CHC动作电影,CHC-动作电影HD,CHC动作电影高清
-CHC影迷电影,CHC-影迷电影HD,CHC影迷,CHC影迷电影高清
-CETV1,CETV-1HD,CETV-1中国教育1,中国教育1,中国教育一台
+CHC动作电影,CHC-动作电影HD,CHC动作电影高清,CHC動作電影
+CHC影迷电影,CHC-影迷电影HD,CHC影迷,CHC影迷电影高清,CHC影迷電影
+CETV1,CETV-1HD,CETV-1中国教育1,中国教育1,中国教育一台,中國教育電視台-1
 CETV2,CETV-2HD,CETV-2中国教育2,中国教育2,中国教育二台
 CETV3,CETV-3HD,CETV-3中国教育3,中国教育3,中国教育三台
 CETV4,CETV-4HD,CETV-4中国教育4,中国教育4,中国教育四台
 爱上4K,爱上4K超高清
 重温经典,重温经典HD,重温经典高清
-央视台球,中央台球,re:(?i)^\s*央视台球[\s\S]*$
-风云足球,风云足球HD,re:(?i)^\s*(风云足球|風雲足球|風雲足球HD)[\s\S]*$
-风云剧场,风云剧场HD
-风云音乐,风云音乐HD,re:(?i)^\s*(风云音乐|風雲音樂|风云音乐HD|風雲音樂HD)[\s\S]*$
-第一剧场,第一剧场HD
+央视台球,中央台球,re:(?i)^\s*央视台球[\s\S]*$,央視台球HD
+风云足球,风云足球HD,re:(?i)^\s*(风云足球|風雲足球|風雲足球HD)[\s\S]*$,風雲足球HD
+风云剧场,风云剧场HD,風雲劇場HD
+风云音乐,风云音乐HD,re:(?i)^\s*(风云音乐|風雲音樂|风云音乐HD|風雲音樂HD)[\s\S]*$,風雲音樂HD
+第一剧场,第一剧场HD,第一劇場HD
 兵器科技,兵器科技HD
 高尔夫网球,高尔夫·网球,re:(?i)^\s*(高尔夫网球|高爾夫網球)[\s\S]*$
 世界地理,世界地理HD,re:(?i)^\s*世界地理[\s\S]*$
-女性时尚,女性时尚HD
-怀旧剧场,怀旧剧场HD
+女性时尚,女性时尚HD,女性時尚HD
+怀旧剧场,怀旧剧场HD,懷舊劇場HD
 央视文化精品,央视文化精品HD
 卫生健康,卫生健康HD
 电视指南,电视指南HD
@@ -52,56 +52,56 @@ CETV4,CETV-4HD,CETV-4中国教育4,中国教育4,中国教育四台
 发现之旅,发现之旅HD,re:(?i)^\s*发现之旅[\s\S]*$
 国学频道,国学频道HD
 天元围棋,天元围棋HD
-优漫卡通,优漫卡通HD
+优漫卡通,优漫卡通HD,優漫卡通HD
 早期教育,早期教育HD
-湖南卫视,湖南卫视4K,湖南卫视HD,湖南卫视超清,湖南卫视高清,湖南衛視「Relay」
-湖南经视,湖南经视4K,湖南经视HD,湖南经视高清
+湖南卫视,湖南卫视4K,湖南卫视HD,湖南卫视超清,湖南卫视高清,湖南衛視「Relay」,湖南衛視HD
+湖南经视,湖南经视4K,湖南经视HD,湖南经视高清,湖南經視HD
 湖南都市,湖南都市4K,湖南都市HD,湖南都市高清
 湖南娱乐,湖南娱乐4K,湖南娱乐HD,湖南娱乐高清
 湖南电视剧,湖南电视剧4K,湖南电视剧HD,湖南电视剧高清
-湖南电影,湖南电影4K,湖南电影HD,湖南电影高清
+湖南电影,湖南电影4K,湖南电影HD,湖南电影高清,湖南電影台
 湖南爱晚,湖南爱晚4K,湖南爱晚HD,湖南爱晚高清
 湖南国际,湖南国际4K,湖南国际HD,湖南国际高清
-金鹰纪实,金鹰纪实4K,金鹰纪实HD,金鹰纪实高清,re:(?i)^\s*(金鹰纪实频道|金鷹紀實頻道|金鹰纪实|金鷹紀實)[\s\S]*$
-金鹰卡通,金鹰卡通4K,金鹰卡通HD,金鹰卡通高清
-快乐垂钓,快乐垂钓4K,快乐垂钓HD,快乐垂钓高清,re:(?i)^\s*快乐垂钓[\s\S]*$
+金鹰纪实,金鹰纪实4K,金鹰纪实HD,金鹰纪实高清,re:(?i)^\s*(金鹰纪实频道|金鷹紀實頻道|金鹰纪实|金鷹紀實)[\s\S]*$,金鷹紀實HD
+金鹰卡通,金鹰卡通4K,金鹰卡通HD,金鹰卡通高清,金鷹卡通HD
+快乐垂钓,快乐垂钓4K,快乐垂钓HD,快乐垂钓高清,re:(?i)^\s*快乐垂钓[\s\S]*$,快樂垂釣HD
 长沙新闻,长沙新闻4K,长沙新闻HD,长沙新闻高清
 长沙政法,长沙政法4K,长沙政法HD,长沙政法高清
-东方卫视,东方卫视4K,上海卫视,上海东方卫视,东方卫视HD,东方卫视高清,東方衛視「Relay」
-浙江卫视,浙江卫视4K,浙江台,浙江卫视HD,浙江卫视高清,浙江衛視「Relay」
-江苏卫视,江苏卫视4K,江苏台,江苏卫视HD,江苏卫视高清,江蘇衛視「Relay」
-广东卫视,广东卫视4K,广东台,广东卫视HD,广东卫视高清,廣東衛視「Relay」
-北京卫视,北京卫视4K,北京台,北京卫视HD,北京卫视高清,北京衛視「Relay」
-天津卫视,天津卫视4K,天津台,天津卫视HD,天津卫视高清
-山东卫视,山东卫视4K,山东台,山东卫视HD,山东卫视高清
-安徽卫视,安徽卫视4K,安徽台,安徽卫视HD,安徽卫视高清
-辽宁卫视,辽宁卫视4K,辽宁台,辽宁卫视HD,辽宁卫视高清
-湖北卫视,湖北卫视4K,湖北台,湖北卫视HD,湖北卫视高清
-重庆卫视,重庆卫视4K,重庆台,重庆卫视HD,重庆卫视高清
-海南卫视,海南卫视4K,海南台,海南卫视HD,海南卫视高清
-四川卫视,四川卫视4K,四川台,四川卫视HD,四川卫视高清,四川衛視「Relay」
-吉林卫视,吉林卫视4K,吉林台,吉林卫视HD,吉林卫视高清
-江西卫视,江西卫视4K,江西台,江西卫视HD,江西卫视高清
-黑龙江卫视,黑龙江卫视4K,黑龙江台,黑龙江卫视HD,黑龙江卫视高清
-河南卫视,河南卫视4K,河南台,河南卫视HD,河南卫视高清
-云南卫视,云南卫视4K,云南台,云南卫视HD,云南卫视高清
-贵州卫视,贵州卫视4K,贵州台,贵州卫视HD,贵州卫视高清
-深圳卫视,深圳卫视4K,深圳台,深圳卫视HD,深圳卫视高清
-东南卫视,东南卫视4K,东南台,东南卫视HD,东南卫视高清
-广西卫视,广西卫视4K,广西台,广西卫视HD,广西卫视高清
-河北卫视,河北卫视4K,河北台,河北卫视HD,河北卫视高清
-山西卫视,山西卫视4K,山西台,山西卫视HD,山西卫视高清
+东方卫视,东方卫视4K,上海卫视,上海东方卫视,东方卫视HD,东方卫视高清,東方衛視「Relay」,東方衛視HD
+浙江卫视,浙江卫视4K,浙江台,浙江卫视HD,浙江卫视高清,浙江衛視「Relay」,浙江衛視HD
+江苏卫视,江苏卫视4K,江苏台,江苏卫视HD,江苏卫视高清,江蘇衛視「Relay」,江蘇衛視HD
+广东卫视,广东卫视4K,广东台,广东卫视HD,广东卫视高清,廣東衛視「Relay」,廣東衛視HD
+北京卫视,北京卫视4K,北京台,北京卫视HD,北京卫视高清,北京衛視「Relay」,北京衛視HD
+天津卫视,天津卫视4K,天津台,天津卫视HD,天津卫视高清,天津衛視HD
+山东卫视,山东卫视4K,山东台,山东卫视HD,山东卫视高清,山東衛視HD
+安徽卫视,安徽卫视4K,安徽台,安徽卫视HD,安徽卫视高清,安徽衛視HD
+辽宁卫视,辽宁卫视4K,辽宁台,辽宁卫视HD,辽宁卫视高清,遼寧衛視HD
+湖北卫视,湖北卫视4K,湖北台,湖北卫视HD,湖北卫视高清,湖北衛視HD
+重庆卫视,重庆卫视4K,重庆台,重庆卫视HD,重庆卫视高清,重慶衛視HD
+海南卫视,海南卫视4K,海南台,海南卫视HD,海南卫视高清,海南衛視HD
+四川卫视,四川卫视4K,四川台,四川卫视HD,四川卫视高清,四川衛視「Relay」,四川衛視HD
+吉林卫视,吉林卫视4K,吉林台,吉林卫视HD,吉林卫视高清,吉林衛視HD
+江西卫视,江西卫视4K,江西台,江西卫视HD,江西卫视高清,江西衛視HD
+黑龙江卫视,黑龙江卫视4K,黑龙江台,黑龙江卫视HD,黑龙江卫视高清,黑龍江衛視
+河南卫视,河南卫视4K,河南台,河南卫视HD,河南卫视高清,河南衛視HD
+云南卫视,云南卫视4K,云南台,云南卫视HD,云南卫视高清,雲南衛視HD
+贵州卫视,贵州卫视4K,贵州台,贵州卫视HD,贵州卫视高清,貴州衛視HD
+深圳卫视,深圳卫视4K,深圳台,深圳卫视HD,深圳卫视高清,深圳衛視HD
+东南卫视,东南卫视4K,东南台,东南卫视HD,东南卫视高清,東南衛視HD
+广西卫视,广西卫视4K,广西台,广西卫视HD,广西卫视高清,廣西衛視HD
+河北卫视,河北卫视4K,河北台,河北卫视HD,河北卫视高清,河北衛視HD
+山西卫视,山西卫视4K,山西台,山西卫视HD,山西卫视高清,山西衛視HD
 陕西卫视,陕西卫视4K,陕西台,陕西卫视HD,陕西卫视高清
-甘肃卫视,甘肃卫视4K,甘肃台,甘肃卫视HD,甘肃卫视高清
-宁夏卫视,宁夏卫视4K,宁夏台,宁夏卫视HD,宁夏卫视高清
-青海卫视,青海卫视4K,青海台,青海卫视HD,青海卫视高清
-内蒙古卫视,内蒙古卫视4K,内蒙古台,内蒙古卫视HD,内蒙古卫视高清
-西藏卫视,西藏卫视4K,西藏台,西藏卫视HD,西藏卫视高清
-新疆卫视,新疆卫视4K,新疆台,新疆卫视HD,新疆卫视高清
+甘肃卫视,甘肃卫视4K,甘肃台,甘肃卫视HD,甘肃卫视高清,甘肅衛視HD
+宁夏卫视,宁夏卫视4K,宁夏台,宁夏卫视HD,宁夏卫视高清,寧夏衛視HD
+青海卫视,青海卫视4K,青海台,青海卫视HD,青海卫视高清,青海衛視HD
+内蒙古卫视,内蒙古卫视4K,内蒙古台,内蒙古卫视HD,内蒙古卫视高清,內蒙古衛視
+西藏卫视,西藏卫视4K,西藏台,西藏卫视HD,西藏卫视高清,西藏衛視HD
+新疆卫视,新疆卫视4K,新疆台,新疆卫视HD,新疆卫视高清,新疆衛視HD
 厦门卫视,厦门卫视4K,厦门台,厦门卫视HD,厦门卫视高清
 兵团卫视,兵团卫视4K,兵团台,兵团卫视HD,兵团卫视高清
 三沙卫视,三沙卫视4K,三沙台,三沙卫视HD,三沙卫视高清
-大湾区卫视,大湾区卫视4K,大湾卫视,南方卫视,大湾区卫视HD,大湾区卫视高清
+大湾区卫视,大湾区卫视4K,大湾卫视,南方卫视,大湾区卫视HD,大湾区卫视高清,大灣區衛視
 苏州4K,苏州4K超高清
 嘉佳卡通,嘉佳卡通4K,嘉佳卡通HD,嘉佳卡通高清
 山东教育,山东教育4K,山东教育HD,山东教育高清
@@ -117,14 +117,14 @@ CETV4,CETV-4HD,CETV-4中国教育4,中国教育4,中国教育四台
 文物宝库,文物宝库4K,文物宝库HD,文物宝库高清
 梨园,梨园4K,梨园HD,梨园高清
 武术世界,武术世界4K,武术世界HD,武术世界高清
-广东珠江,广东珠江4K,珠江台,珠江频道,广东珠江HD,广东珠江高清
-广东体育,广东体育4K,广东体育台,广东体育HD,广东体育高清,re:(?i)^\s*(广东体育|廣東體育|广东体育台|廣東體育HD)[\s\S]*$
-广州综合,广州综合4K,广州综合台,广州综合HD,广州综合高清
-广州新闻,广州新闻4K,广州新闻台,广州新闻HD,广州新闻高清
-广州南国都市,广州南国都市4K,南国都市,广州南国都市HD,广州南国都市高清,广州南国都市4K超高清,南国都市4K
+广东珠江,广东珠江4K,珠江台,珠江频道,广东珠江HD,广东珠江高清,廣東珠江HD
+广东体育,广东体育4K,广东体育台,广东体育HD,广东体育高清,re:(?i)^\s*(广东体育|廣東體育|广东体育台|廣東體育HD)[\s\S]*$,廣東體育HD
+广州综合,广州综合4K,广州综合台,广州综合HD,广州综合高清,廣州綜合HD
+广州新闻,广州新闻4K,广州新闻台,广州新闻HD,广州新闻高清,廣州新聞HD
+广州南国都市,广州南国都市4K,南国都市,广州南国都市HD,广州南国都市高清,广州南国都市4K超高清,南国都市4K,南國都市HD
 海峡卫视,海峡卫视4K,海峡台,海峡卫视HD,海峡卫视高清
 astroFootball,re:(?i)^\s*[Aa]stro[-\s_]*Football[\s\S]*$
-五星体育,五星体育台,re:(?i)^\s*五星体育(台|HD)?[\s\S]*$
+五星体育,五星体育台,re:(?i)^\s*五星体育(台|HD)?[\s\S]*$,五星體育HD
 劲爆体育,re:(?i)^\s*(劲爆体育|勁爆體育)[\s\S]*$
 DAZN-体育,re:(?i)^\s*DAZN[-\s_]*体育[\s\S]*$
 momo'tv,re:(?i)^\s*momo'?tv[\s\S]*$
@@ -162,9 +162,9 @@ FIFA World Cup CH01,re:(?i)^\s*FIFA[-\s_]*World[-\s_]*Cup[\s\S]*$
 TVB 18 台,re:(?i)^\s*TVB[-\s_]*18[\s\S]*$
 NOW  Prime(多音轨),re:(?i)^\s*NOW[-\s_]*Prime[\s\S]*$,Now Prime
 時尚運動X,re:(?i)^\s*(时尚运动X|時尚運動X)[\s\S]*$
-智林體育,re:(?i)^\s*(智林体育|智林體育|智林体育台|智林體育台)[\s\S]*$
-博斯魅力,re:(?i)^\s*(博斯魅力|博斯魅力台)[\s\S]*$
-博斯網球,re:(?i)^\s*(博斯网球|博斯網球|博斯网球台|博斯網球台)[\s\S]*$
+智林體育,re:(?i)^\s*(智林体育|智林體育|智林体育台|智林體育台)[\s\S]*$,智林體育台
+博斯魅力,re:(?i)^\s*(博斯魅力|博斯魅力台)[\s\S]*$,博斯魅力台
+博斯網球,re:(?i)^\s*(博斯网球|博斯網球|博斯网球台|博斯網球台)[\s\S]*$,博斯網球台
 EURO SPORTS,re:(?i)^\s*EURO[-\s_]*SPORTS[\s\S]*$,Eurosport,Eurosport 1,Eurosport 2
 TRACE Urban,re:(?i)^\s*TRACE[-\s_]*Urban[\s\S]*$
 Hami體育1台,re:(?i)^\s*(Hami体育1|Hami體育1)[\s\S]*$
@@ -190,7 +190,7 @@ ELTA體育台4(多音轨),re:(?i)^\s*ELTA[-\s_]*體育[-\s_]*4[\s\S]*$,ELTA体�
 高爾夫網球HD,re:(?i)^\s*(高尔夫网球|高爾夫網球)[\s\S]*$
 Now Golf 2(多音轨),re:(?i)^\s*Now[-\s_]*Golf[-\s_]*2[\s\S]*$
 Now Golf 3(多音轨),re:(?i)^\s*Now[-\s_]*Golf[-\s_]*3[\s\S]*$
-NOW 英超 621(test),re:(?i)^\s*NOW[-\s_]*英超[-\s_]*621[\s\S]*$
+NOW 英超 621(test),re:(?i)^\s*NOW[-\s_]*英超[-\s_]*621[\s\S]*$,NOW 英超 621(多音轨)
 NOW  NBA 641(test),re:(?i)^\s*NOW[-\s_]*NBA[-\s_]*641[\s\S]*$
 NOW sports 1(多音轨),re:(?i)^\s*NOW[-\s_]*[Ss]ports[-\s_]*1[\s\S]*$,Now Sports 1
 NOW sports 2(多音轨),re:(?i)^\s*NOW[-\s_]*[Ss]ports[-\s_]*2[\s\S]*$,Now Sports 2
@@ -275,10 +275,12 @@ Astro_Premier league2,re:(?i)^\s*Astro[-\s_]*Premier[-\s_]*League[-\s_]*2[\s\S]*
 凤凰电影频道,re:(?i)^\s*(凤凰电影频道|鳳凰電影頻道|凤凰电影|鳳凰電影|凤凰电影台|鳳凰電影台)[\s\S]*$
 POPC,PopC,Pop C,Popc,POPC电影
 美亚电影,美亚电影台,美亞電影,美亞電影台,美亞電影台(多音轨),Mei Ah Movie Channel
-CM+，CM+(多音轨)|cmp,CM+(多音轨),cmp
-天映频道,天映頻道,天映电影,天映频道HD,天映頻道HD,天映频道4K,天映頻道4K
-天映经典,re:(?i)^\s*(天映经典|天映經典|天映經典頻道|天映经典频道|天映經典頻道(多音轨))[\s\S]*$,天映經典「新加坡」,天映經典「馬來西亞」
-天映频道plus，天映频道CM+、天映CM+
+天映频道,天映頻道,天映电影,天映频道HD,天映頻道HD,天映频道4K,天映頻道4K,天映頻道(ID),天映頻道HD(MYS多音轨)
+天映经典,re:(?i)^\s*(天映经典|天映經典|天映經典頻道|天映经典频道|天映經典頻道(多音轨))[\s\S]*$,天映經典「新加坡」,天映經典「馬來西亞」,天映經典頻道(多音轨)
+天映频道plus,天映频道CM+,天映CM+,CM Plus,CM多音轨,re:(?i)^\s*CM[+\s_]*(多音轨|Plus)?\s*$,CM+(多音轨)|cmp
+E樂(多音轨),E樂,E乐,ELe,E樂多音轨,E乐多音轨,E樂(多音轨)|E樂
+佳樂(多音轨),佳樂,佳乐,JiaLe,佳樂多音轨,佳乐多音轨,佳樂(多音轨)|佳樂
+剧乐酷,劇樂酷,剧乐酷HD,劇樂酷HD,re:(?i)^\s*[剧劇]乐[乐樂]酷.*$
 天映新加坡,天映频道新加坡,天映頻道新加坡,天映頻道「新加坡」,天映頻道(SG),天映频道(SG),天映新加坡HD
 天映频道马来西亚,天映頻道「馬來西亞」,天映频道马来,天映马来,天映頻道(馬來西亞),天映频道(马来西亚),天映頻道马来西亚
 NOW星影,NOW星影台,NOW星影粤
@@ -288,7 +290,7 @@ Astro AEC,re:(?i)^\s*Astro[-\s_]*AEC[\s\S]*$
 Astro QJ,re:(?i)^\s*Astro[-\s_]*QJ[\s\S]*$
 Astro欢喜台,re:(?i)^\s*(Astro欢喜台|Astro歡喜台|Astro欢喜|Astro歡喜|欢喜台|歡喜台)[\s\S]*$,Astro 歡喜台
 爱奇艺,re:(?i)^\s*(爱奇艺|愛奇藝|爱奇艺电影|愛奇藝電影|iQIYI)[\s\S]*$,iQIYI
-翡翠台,翡翠台4K(字幕),翡翠台(字幕),翡翠台(WebVTT字幕),翡翠台 4K「字幕」,翡翠台「字幕」,翡翠台「WebVTT字幕」,re:(?i)^\s*(翡翠台|翡翠台HD|Jade|TVB Jade)[\s\S]*$
+翡翠台,翡翠台4K(字幕),翡翠台(字幕),翡翠台(WebVTT字幕),翡翠台 4K「字幕」,翡翠台「字幕」,翡翠台「WebVTT字幕」,re:(?i)^\s*(翡翠台|翡翠台HD|Jade|TVB Jade)[\s\S]*$,翡翠台(多音轨),翡翠台(澳洲時區),翡翠台(英國時區)
 翡翠剧集台,翡翠剧集,翡翠劇集,翡翠劇集台
 华丽翡翠台,华丽翡翠,華麗翡翠,華麗翡翠台,华丽翡翠台「硬字幕」,华丽翡翠台「新加坡」
 华丽翡翠台(硬字幕),华丽翡翠(硬字幕),華麗翡翠(硬字幕),華麗翡翠台(硬字幕)
@@ -297,7 +299,7 @@ TVB翡翠(馬來),TVB翡翠(马来)
 明珠台,明珠台(字幕),明珠台(WebVTT字幕),TVB明珠,明珠台「字幕」,明珠台「WebVTT字幕」
 TVB Plus(字幕),TVB Plus「字幕」
 TVB Plus(WebVTT字幕),TVB Plus「WebVTT字幕」
-TVB Plus,TVB Plus
+TVB Plus,TVB Plus,TVB PLUS(多音轨)
 TVB1,TVB1
 TVBJ1,TVBJ1
 TVB翡翠劇集,TVB翡翠剧集
@@ -306,23 +308,23 @@ TVB翡翠劇集,TVB翡翠剧集
 凤凰香港,鳳凰香港,凤凰香港台,鳳凰香港台,凤凰卫视香港台,鳳凰衛視香港台,鳳凰衛視·香港「72小时回看」
 无线新闻,无线新闻台,無線新聞,無線新聞台,無綫新聞台「3小时回看」
 TVB娱乐新闻台,TVB娱乐新闻,TVB娛樂新聞,TVB娛樂新聞台
-TVB星河,TVB星河台
+TVB星河,TVB星河台,TVB 星河台(多音轨)
 TVB亚洲武侠,TVB亞洲武俠,亞洲武俠
 TVB黄金华剧,TVB黃金華劇,TVB黃金華劇
 黄金华剧台(WebVTT字幕),黄金华剧(WebVTT字幕),黃金華劇(WebVTT字幕),黃金華劇台(WebVTT字幕),黃金華劇台「WebVTT字幕」
 千禧经典台,千禧经典,千禧經典,千禧經典台
 MYTV黃金翡翠,MYTV黄金翡翠
-TVB-獎門人,TVB-奖门人
-TVB-金曲,TVB-金曲
+TVB-獎門人,TVB-奖门人,TVB 獎門人
+TVB-金曲,TVB-金曲,TVB 金曲台
 娱乐新闻,娛樂新聞,娛樂新聞台
 HOY TV,HOY TV
 HOY资讯台,HOY资讯,HOY資訊,HOY資訊台,HOY 資訊台
 HOY国际财经台,HOY国际财经,HOY國際財經,HOY國際財經台,HOY 國際財經台
 HOY77,HOY77
-ViuTV,ViuTV
-ViuTVsix,ViuTVsix
-NOW新闻台,NOW新闻,NOW新聞,NOW新聞台,Now新聞台
-Now财经台,Now财经
+ViuTV,ViuTV,VIU TV(多音轨)
+ViuTVsix,ViuTVsix,ViuTV six(多音轨)
+NOW新闻台,NOW新闻,NOW新聞,NOW新聞台,Now新聞台,NOW 新聞台(多音轨)
+Now财经台,Now财经,NOW 財經台(多音轨)
 RTHK31,RTHK 31
 RTHK32,RTHK 32
 香港32台,香港32
@@ -330,11 +332,11 @@ RTHK32,RTHK 32
 香港34台,香港34
 香港35台,香港35
 香港C+,香港C+
-澳视澳门,澳視澳門
+澳视澳门,澳視澳門,澳視澳門HD
 澳视卫星,澳視衛星
-澳门体育,澳門體育,澳门体育台,澳門體育台
-澳门综艺,澳門綜藝,澳门综艺台,澳門綜藝台
-澳门莲花,澳門蓮花,澳门莲花台,澳門蓮花台
+澳门体育,澳門體育,澳门体育台,澳門體育台,澳門體育HD
+澳门综艺,澳門綜藝,澳门综艺台,澳門綜藝台,澳門綜藝HD
+澳门莲花,澳門蓮花,澳门莲花台,澳門蓮花台,澳門蓮花HD
 经典电影,經典電影,经典电影台,經典電影台
 CMusic,電影原聲台CMusic
 DreamWorks梦工厂动画,DreamWorks夢工廠動畫,DreamWorks 夢工廠動畫
@@ -346,7 +348,7 @@ ROCK Action,ROCKAction,ROCK_Action
 东森新闻,東森新聞,东森新闻台,東森新聞台
 东森超视,東森超視,东森超视台,東森超視台
 东森财经新闻,東森財經新聞,东森财经新闻台,東森財經新聞台
-东森综合,東森綜合
+东森综合,東森綜合,東森綜合台
 纬来电影,緯來電影,纬来电影台,緯來電影台
 纬来戏剧,緯來戲劇,纬来戏剧台,緯來戲劇台
 纬来体育,緯來體育,纬来体育台,緯來體育台
@@ -361,7 +363,7 @@ ROCK Action,ROCKAction,ROCK_Action
 龙华戏剧,龍華戲劇,龙华戏剧台,龍華戲劇台
 龙华卡通,龍華卡通,龙华卡通台,龍華卡通台
 靖洋戏剧,靖洋戲劇,靖洋戏剧台,靖洋戲劇台
-靖洋卡通,靖洋卡通Nice Bingo
+靖洋卡通,靖洋卡通Nice Bingo,靖洋卡通台
 靖天电影,靖天電影,靖天电影台,靖天電影台
 靖天映画,靖天映畫,靖天映画台,靖天映畫台
 靖天戏剧,靖天戲劇,靖天戏剧台,靖天戲劇台
@@ -369,8 +371,8 @@ ROCK Action,ROCKAction,ROCK_Action
 靖天综合,靖天綜合,靖天综合台,靖天綜合台
 靖天日本,靖天日本台
 靖天育乐,靖天育樂,靖天育乐台,靖天育樂台
-靖天国际,靖天國際,KLT-靖天国际,KLT-靖天國際,KLT-靖天国际台,KLT-靖天國際台
-靖天欢乐,靖天歡樂,Nice TV 靖天欢乐,Nice TV 靖天歡樂,Nice TV 靖天欢乐台,Nice TV 靖天歡樂台
+靖天国际,靖天國際,KLT-靖天国际,KLT-靖天國際,KLT-靖天国际台,KLT-靖天國際台,靖天國際台
+靖天欢乐,靖天歡樂,Nice TV 靖天欢乐,Nice TV 靖天歡樂,Nice TV 靖天欢乐台,Nice TV 靖天歡樂台,靖天歡樂台
 靖天卡通,靖天卡通台
 采昌影剧,采昌影劇,采昌影剧台,采昌影劇台
 影迷数位电影,影迷數位電影台,影迷数位,影迷數位電影,影迷数位电影台
@@ -381,10 +383,10 @@ AXN Movies,AXN Movies,AXNMovies
 BritBox Mysteries UK,BritBox Mysteries,BritBoxMysteriesUK
 CinemaWorld,Cinema World,CinemaWorld
 Cinemax Hits,CinemaxHits
-Cinemax,Cinemax HD
+Cinemax,Cinemax HD,CINEMAX
 Cinemax2,Cinemax 2
 Cinemax Action,CinemaxAction
-HBO,HBO HD,HBO Asia
+HBO,HBO HD,HBO Asia,HBO  HD
 HBO Movies,HBOMovies,HBO电影,HBO电影台,HBO電影台
 HBO Hits,HBOHits,HBO Hits HD,HBO强档,HBO強檔
 HBO Comedy,HBOComedy
@@ -406,12 +408,12 @@ Movies Action,Movies Action
 Movies Thriller,Movies Thriller
 Movies Now HD,Movies Now HD
 MGM Present,MGMPresent
-My Cinema Europe,MCE 我的歐洲電影,re:(?i)^\s*MCE[\s\S]*$
+My Cinema Europe,MCE 我的歐洲電影,re:(?i)^\s*MCE[\s\S]*$,MCE
 OuterSphere,Outer Sphere
 Sony Movies,Sony Movies
 Universal Action,UniversalAction
 Universal Movies,UniversalMovies
-好莱坞电影,re:(?i)^\s*(好莱坞电影|好萊塢電影|好莱坞电影台|好萊塢電影台)[\s\S]*$,好萊塢電影「Relay」
+好莱坞电影,re:(?i)^\s*(好莱坞电影|好萊塢電影|好莱坞电影台|好萊塢電影台)[\s\S]*$,好萊塢電影「Relay」,好萊塢電影台
 TVBS新闻,TVBS新聞,TVBS新闻台,TVBS新聞台,TVBS NEWS
 TVBS精采,TVBS精采台,TVBS精彩台
 TVBS欢乐,TVBS歡樂,TVBS欢乐台,TVBS歡樂台
@@ -450,7 +452,7 @@ Nick Jr. 儿童频道,Nick Jr. 兒童頻道
 尼克儿童频道,尼克兒童頻道
 经典卡通,經典卡通,经典卡通台,經典卡通台
 华艺中文,華藝中文
-中国电影,中國電影
+中国电影,中國電影,中國電影頻道
 韩流美食料理秀,韓流美食料理秀
 娱乐百分百,娛樂百分百
 综艺大赢家,綜藝大贏家
@@ -477,11 +479,11 @@ DisneyJunior,re:(?i)^\s*(Disney\s*Junior|迪士尼少儿)[\s\S]*$
 KroneHitTV,KroneHitTV
 DeluxeMusic,DeluxeMusic
 TRACEUrban,TRACEUrban
-MezzoLive,MezzoLive HD,Mezzo Live
+MezzoLive,MezzoLive HD,Mezzo Live,Mezzo Live HD
 THTmusic,THTmusic
 CLASSICA古典乐,古典音樂台
 MTVHITS,MTVHITSHD
-MTV,MTV綜合台「Relay」,re:(?i)^\s*MTV[\s\S]*$
+MTV,MTV綜合台「Relay」,re:(?i)^\s*MTV[\s\S]*$,MTV India
 NOW 70s,re:(?i)^\s*NOW\s*70s[\s\S]*$
 NOW 80s,re:(?i)^\s*NOW\s*80s[\s\S]*$
 NOW ROCK,re:(?i)^\s*NOW\s*ROCK[\s\S]*$
@@ -508,20 +510,20 @@ INULTRA,re:(?i)^\s*INULTRA[\s\S]*$
 探索频道,re:(?i)^\s*(探索频道|探索頻道|Discovery)[\s\S]*$
 歷史頻道,re:(?i)^\s*(历史频道|歷史頻道|History)[\s\S]*$
 幸福空間,re:(?i)^\s*(幸福空间|幸福空間)[\s\S]*$
-求索紀錄,re:(?i)^\s*(求索纪录|求索紀錄|求索记录|求索記錄)[\s\S]*$
+求索紀錄,re:(?i)^\s*(求索纪录|求索紀錄|求索记录|求索記錄)[\s\S]*$,求索紀錄HD
 求索纪录,re:(?i)^\s*(求索纪录|求索記錄)[\s\S]*$
 求索记录,re:(?i)^\s*(求索记录|求索紀錄)[\s\S]*$
 求索科学,re:(?i)^\s*求索科学[\s\S]*$
 求索动物,re:(?i)^\s*求索动物[\s\S]*$
 求索生活,re:(?i)^\s*求索生活[\s\S]*$
-亞洲旅遊,re:(?i)^\s*(亚洲旅游台|亞洲旅遊台|亚洲旅游|亞洲旅遊)[\s\S]*$
-美食星球,re:(?i)^\s*(美食星球台|美食星球)[\s\S]*$,re:(?i)^\s*美食星球[\s\S]*$
-亞洲美食,re:(?i)^\s*(亚洲美食台|亞洲美食台|亚洲美食|亞洲美食)[\s\S]*$
+亞洲旅遊,re:(?i)^\s*(亚洲旅游台|亞洲旅遊台|亚洲旅游|亞洲旅遊)[\s\S]*$,亞洲旅遊台
+美食星球,re:(?i)^\s*(美食星球台|美食星球)[\s\S]*$,re:(?i)^\s*美食星球[\s\S]*$,美食星球台
+亞洲美食,re:(?i)^\s*(亚洲美食台|亞洲美食台|亚洲美食|亞洲美食)[\s\S]*$,亞洲美食台
 Ci罪案偵緝,re:(?i)^\s*(Ci罪案侦缉|Ci罪案偵緝|CI罪案侦缉)[\s\S]*$
 達文西頻道,re:(?i)^\s*(达文西频道|達文西頻道|达文西|達文西)[\s\S]*$
 麥哲倫頻道,re:(?i)^\s*(麦哲伦频道|麥哲倫頻道|麦哲伦|麥哲倫)[\s\S]*$
-數位紀實,re:(?i)^\s*(数位纪实台|數位紀實台|数码纪实台|數碼紀實台)[\s\S]*$
-Smart知識,re:(?i)^\s*(Smart知识台|Smart知識台|Smart知识|Smart知識)[\s\S]*$,Smart知識「ofiii」
+數位紀實,re:(?i)^\s*(数位纪实台|數位紀實台|数码纪实台|數碼紀實台)[\s\S]*$,數位紀實台
+Smart知識,re:(?i)^\s*(Smart知识台|Smart知識台|Smart知识|Smart知識)[\s\S]*$,Smart知識「ofiii」,Smart知識台
 金鷹紀實頻道,re:(?i)^\s*(金鹰纪实频道|金鷹紀實頻道|金鹰纪实|金鷹紀實)[\s\S]*$
 探索頻道ASIA,re:(?i)^\s*(探索频道ASIA|探索頻道ASIA|Discovery Asia)[\s\S]*$
 探索科學頻道,re:(?i)^\s*(探索科学频道|探索科學頻道|Discovery Science)[\s\S]*$
@@ -564,30 +566,26 @@ NewTV精品纪录,re:(?i)^\s*NewTV精品纪录[\s\S]*$
 NewTV军事纪实,re:(?i)^\s*NewTV军事纪实[\s\S]*$
 NewTV军事评论,re:(?i)^\s*NewTV军事评论[\s\S]*$
 直播中国精编直播,re:(?i)^\s*直播中国[\s\S]*$
-CM+,CM Plus,CM多音轨,re:(?i)^\s*CM[+\s_]*(多音轨|Plus)?\s*$
-E樂(多音轨),E樂,E乐,ELe,E樂多音轨,E乐多音轨
-佳樂(多音轨),佳樂,佳乐,JiaLe,佳樂多音轨,佳乐多音轨
-剧乐酷,劇樂酷,剧乐酷HD,劇樂酷HD,re:(?i)^\s*[剧劇]乐[乐樂]酷.*$
 BBCNews,re:(?i)^\s*BBC[-\s_]*News[\s\S]*$,BBC新闻,BBC新聞,BBC World News
-SkyNews,re:(?i)^\s*Sky[-\s_]*News[\s\S]*$,天空新闻
+SkyNews,re:(?i)^\s*Sky[-\s_]*News[\s\S]*$,天空新闻,SKY NEWS
 Euronews,re:(?i)^\s*Euronews[\s\S]*$,欧洲新闻
 ABCNewsLive,re:(?i)^\s*ABC[-\s_]*News[-\s_]*Live[\s\S]*$,ABC News,ABC新闻
 CBSNews24/7,re:(?i)^\s*CBS[-\s_]*News[\s\S]*$,CBS新闻
 CNN,re:(?i)^\s*CNN[\s\S]*$
-FoxNews,re:(?i)^\s*(Fox\s*News|FoxNews|福克斯新闻)[\s\S]*$
+FoxNews,re:(?i)^\s*(Fox\s*News|FoxNews|福克斯新闻)[\s\S]*$,FOX news
 FoxWeather,re:(?i)^\s*Fox[-\s_]*Weather[\s\S]*$,福克斯天气
 MSNBC,re:(?i)^\s*MSNBC[\s\S]*$
 NBC,NBC HD
 CNBC,CNBC WORLD HD,CNBC Asia
 Entertainment Tonight,re:(?i)^\s*Entertainment[-\s_]*Tonight[\s\S]*$
 Newsmax,re:(?i)^\s*Newsmax[\s\S]*$
-RTNews,re:(?i)^\s*RT[-\s_]*News[\s\S]*$,RT新闻,今日俄罗斯
-ArirangTV,re:(?i)^\s*Arirang[-\s_]*TV[\s\S]*$,阿里郎电视,阿里郎电视台,阿里郎TV
+RTNews,re:(?i)^\s*RT[-\s_]*News[\s\S]*$,RT新闻,今日俄罗斯,今日俄羅斯
+ArirangTV,re:(?i)^\s*Arirang[-\s_]*TV[\s\S]*$,阿里郎电视,阿里郎电视台,阿里郎TV,阿裏郎電視台
 DWEnglish,re:(?i)^\s*DW[-\s_]*English[\s\S]*$,德国之声英语,DW新闻,德国之声
 CBCNews,re:(?i)^\s*CBC[-\s_]*News[\s\S]*$,加拿大广播新闻
 NHKWorld-Japan,re:(?i)^\s*NHK[-\s_]*World[-\s_]*Japan[\s\S]*$,NHK World,NHK世界台,NHK国际
-CNA新加坡,re:(?i)^\s*CNA[\s\S]*$,Channel NewsAsia,亚洲新闻台,Channel News Asia
-AlJazeera English,re:(?i)^\s*Al[-\s_]*Jazeera[-\s_]*English[\s\S]*$,Al Jazeera,半岛电视台,半岛新闻台
+CNA新加坡,re:(?i)^\s*CNA[\s\S]*$,Channel NewsAsia,亚洲新闻台,Channel News Asia,亞洲新聞台
+AlJazeera English,re:(?i)^\s*Al[-\s_]*Jazeera[-\s_]*English[\s\S]*$,Al Jazeera,半岛电视台,半岛新闻台,半島新聞台
 GBNews,re:(?i)^\s*GB[-\s_]*News[\s\S]*$,GB新闻
 WION,re:(?i)^\s*WION[\s\S]*$
 TRTWorld,re:(?i)^\s*TRT[-\s_]*World[\s\S]*$,TRT世界
@@ -615,7 +613,7 @@ Suntv,re:(?i)^\s*(Sun\s*TV|Suntv)[\s\S]*$
 愛奇藝,re:(?i)^\s*(爱奇艺|愛奇藝|iQIYI)[\s\S]*$,iQIYI
 欢喜台,re:(?i)^\s*(欢喜台|歡喜台|Astro欢喜台|Astro歡喜台)[\s\S]*$,Astro 歡喜台
 TVokey,re:(?i)^\s*TVokey[\s\S]*$
-Starvijay,re:(?i)^\s*(Star\s*Vijay|Starvijay)[\s\S]*$
+Starvijay,re:(?i)^\s*(Star\s*Vijay|Starvijay)[\s\S]*$,STAR VIJAY,STAR VIJAY Super
 ZEEcinema,re:(?i)^\s*(ZEE\s*Cinema|ZEEcinema|Zee Cinema)[\s\S]*$
 Tvalhijrah,re:(?i)^\s*(TV\s*Alhijrah|Tvalhijrah)[\s\S]*$
 Discoveryasia,re:(?i)^\s*(Discovery\s*Asia|Discoveryasia)[\s\S]*$
@@ -643,18 +641,18 @@ Fuse,re:(?i)^\s*Fuse[\s\S]*$
 WETV,re:(?i)^\s*WETV[\s\S]*$
 VICE,re:(?i)^\s*VICE[\s\S]*$
 Bloomberg TV,re:(?i)^\s*Bloomberg[\s\S]*$
-France24,re:(?i)^\s*(France\s*24|France24|法国24)[\s\S]*$
+France24,re:(?i)^\s*(France\s*24|France24|法国24)[\s\S]*$,FRANCE 24
 AlJazeera,re:(?i)^\s*(Al\s*Jazeera|AlJazeera|半岛新闻台|半岛电视台)[\s\S]*$
 Arirang TV,re:(?i)^\s*(Arirang\s*TV|阿里郎电视台|阿里郎TV)[\s\S]*$
 CNA,re:(?i)^\s*(CNA|Channel News Asia|亚洲新闻台)[\s\S]*$
-KBSWorld,re:(?i)^\s*(KBS\s*World|KBS国际)[\s\S]*$
-NHK,re:(?i)^\s*NHK[\s\S]*$
+KBSWorld,re:(?i)^\s*(KBS\s*World|KBS国际)[\s\S]*$,KBS WORLD
+NHK,re:(?i)^\s*NHK[\s\S]*$,NHK新聞資訊台,NHK総合,NHK Eテレ
 NTV,re:(?i)^\s*NTV[\s\S]*$
-TBS,re:(?i)^\s*TBS[\s\S]*$
+TBS,re:(?i)^\s*TBS[\s\S]*$,TBSテレビ
 FujiTV,re:(?i)^\s*(Fuji\s*TV|FujiTV|富士电视台)[\s\S]*$
 TVAsahi,re:(?i)^\s*(TV\s*Asahi|TVAsahi|朝日电视台)[\s\S]*$
 TVTokyo,re:(?i)^\s*(TV\s*Tokyo|TVTokyo|东京电视台)[\s\S]*$
-WOWOW,re:(?i)^\s*WOWOW[\s\S]*$
+WOWOW,re:(?i)^\s*WOWOW[\s\S]*$,WOWOWライブ,WOWOWプラス,WOWOWシネマ
 Animax,re:(?i)^\s*Animax[\s\S]*$
 刘德华,re:(?i)^\s*(刘德华|劉德華)[\s\S]*$
 成龙,re:(?i)^\s*(成龙|成龍)[\s\S]*$
@@ -1087,23 +1085,22 @@ Storm憋大招,re:(?i)^\s*Storm憋大招[\s\S]*$
 特派先锋出击,re:(?i)^\s*特派先锋[\s\S]*$
 冬去春来,re:(?i)^\s*冬去春来[\s\S]*$
 24H地下交通站全,re:(?i)^\s*24H地下交通站[\s\S]*$
-BBC Lifestyle,BBC Life style,re:(?i)^\s*BBC\s*Lifestyle[\s\S]*$
-CM+(多音轨),CM+(多音轨)
+BBC Lifestyle,BBC Life style,re:(?i)^\s*BBC\s*Lifestyle[\s\S]*$,BBC Lifestyle HD
 MTV(IN),MTV(IN)
 
 
 AMC电影台,amc电影,amc電影,amc电影台,amc電影台,AMC,AMC Europe
 TVBS,TVBS综合台
 民视第一台,民視第一,民視第一台,民视第一台
-台视,台视,台視「Relay」
+台视,台视,台視「Relay」,台視
 PTS XS,PTSxs
-TVB功夫台,re:(?i)^\s*(功夫台|功夫臺|TVB功夫台|TVB[-\s_]*功夫台)[\s\S]*$,TVB 功夫台
-空中英语教室,re:(?i)^\s*(空中英语教室|空中英語教室)[\s\S]*$
-ELTV生活英语,re:(?i)^\s*(ELTV生活英语台|ELTV生活英語台|ELTV生活英语|ELTV生活英語)[\s\S]*$
-LoveNature,re:(?i)^\s*Love\s*Nature[\s\S]*$,re:(?i)^\s*LOVE\s*NATURE[\s\S]*$,Love Nature
+TVB功夫台,re:(?i)^\s*(功夫台|功夫臺|TVB功夫台|TVB[-\s_]*功夫台)[\s\S]*$,TVB 功夫台,TVB 功夫台(多音轨)
+空中英语教室,re:(?i)^\s*(空中英语教室|空中英語教室)[\s\S]*$,空中英語教室
+ELTV生活英语,re:(?i)^\s*(ELTV生活英语台|ELTV生活英語台|ELTV生活英语|ELTV生活英語)[\s\S]*$,ELTV生活英語台
+LoveNature,re:(?i)^\s*Love\s*Nature[\s\S]*$,re:(?i)^\s*LOVE\s*NATURE[\s\S]*$,Love Nature,LOVE NATURE
 
 # 以下为 demo.txt 中存在、alias.txt 原先缺失的频道（自映射，保持两边名称一致）
-非凡新闻,非凡新闻
+非凡新闻,非凡新闻,非凡新聞台
 AMC电影,AMC电影
 Blokbaster,Blokbaster
 FX Movie Channel,FX Movie Channel
@@ -1118,16 +1115,16 @@ Sony One Hits Action,Sony One Hits Action
 The Movie Channel Xtra,The Movie Channel Xtra
 经典電影,经典電影
 精选动漫,精选动漫
-卡酷少儿,卡酷少儿
-NICKELODEON,NICKELODEON
+卡酷少儿,卡酷少儿,卡酷少兒HD
+NICKELODEON,NICKELODEON,Nickelodeon(多音轨)
 NICKJR.,NICKJR.
 DuckTV,DuckTV
 CN卡通,CN卡通
-东森幼幼,东森幼幼
-TVB 兒童,TVB 兒童
+东森幼幼,东森幼幼,東森幼幼台
+TVB 兒童,TVB 兒童,TVB 兒童台(多音轨)
 Wild Tv,Wild Tv
 Outdoor channel,Outdoor channel
-CCTV記錄,CCTV記錄
+CCTV記錄,CCTV記錄,CCTV記錄台
 上海南浦大桥,上海南浦大桥
 江苏-无锡鼋头渚赏樱阁,江苏-无锡鼋头渚赏樱阁
 江苏-徐州云龙湖观景台西,江苏-徐州云龙湖观景台西
@@ -1218,17 +1215,226 @@ CCTV記錄,CCTV記錄
 都江堰鱼嘴,都江堰鱼嘴
 乐山大佛全景,乐山大佛全景
 福建武夷山玉女峰,福建武夷山玉女峰
-NOW星影台,NOW星影台
-NOW爆谷台,NOW爆谷台
-无线新闻台,无线新闻台
+NOW星影台,NOW星影台,Now 星影台(多音轨)
+NOW爆谷台,NOW爆谷台,Now 爆谷台(多音轨)
+无线新闻台,无线新闻台,無線新聞台(多音轨)
 DreamWorks 梦工厂动画,DreamWorks 梦工厂动画
 Astro Football,Astro Football
 TNT Sports 1,TNT Sports 1
 JSPORTS 1,JSPORTS 1
 Sky Tennis+,Sky Tennis+
 momo TV,momo TV
-HBO原创,HBO原创
+HBO原创,HBO原创,HBO原創
 HBO强档,HBO强档
 HBO家庭,HBO家庭
 HITS now,HITS now
-
+壹電影,壹電影
+都市劇場HD,都市劇場HD
+數位電影台,數位電影台
+amc最愛電影,amc最愛電影
+KIX動作電影,KIX動作電影
+華納電視頻道,華納電視頻道
+MOVIE MOVIE(多音轨),MOVIE MOVIE(多音轨)
+CATCHPLAY電影台,CATCHPLAY電影台
+Thrill驚慄電影台,Thrill驚慄電影台
+ROCK X Stream,ROCK X Stream
+ROCK Entertainment,ROCK Entertainment
+НТВ,НТВ
+1_HD,1_HD
+везда,везда
+ULTRA HD,ULTRA HD
+Hollywood,Hollywood
+Star Cinema,Star Cinema
+CBC,CBC
+CTV,CTV
+GLB,GLB
+SN1,SN1
+MLB,MLB
+SN360,SN360
+ZEETV,ZEETV
+STAR MAA,STAR MAA
+STAR Puls,STAR Puls
+STAR GOLD,STAR GOLD
+STAR GOLD2,STAR GOLD2
+STAR MOVIE,STAR MOVIE
+STAR BHARAT,STAR BHARAT
+STAR MOVIES SLT,STAR MOVIES SLT
+STAR MAA MOVIES,STAR MAA MOVIES
+STAR GOLD SELECT,STAR GOLD SELECT
+公視2,公視2
+民視第壹台,民視第壹台
+龍華影劇台,龍華影劇台
+MOMO綜合台,MOMO綜合台
+緯來綜合台,緯來綜合台
+緯來精采台,緯來精采台
+三立台灣台,三立台灣台
+三立戲劇台,三立戲劇台
+三立都會台,三立都會台
+TVBS-N HD,TVBS-N HD
+TVBS asia,TVBS asia
+TVBS-G  HD,TVBS-G  HD
+ELTA影居台,ELTA影居台
+ELTA綜合台,ELTA綜合台
+ELTA日韓台,ELTA日韓台
+EYE 旅遊台,EYE 旅遊台
+EYE 戲劇台,EYE 戲劇台
+八大第壹台,八大第壹台
+八大綜合台,八大綜合台
+八大戲劇台,八大戲劇台
+八大娛樂台,八大娛樂台
+華藝綜合台,華藝綜合台
+台灣戲劇台,台灣戲劇台
+中天綜合台,中天綜合台
+中天娛樂台,中天娛樂台
+高點綜合台,高點綜合台
+韓國娛樂台,韓國娛樂台
+JET 綜合台,JET 綜合台
+國興衛視台,國興衛視台
+非凡商業台,非凡商業台
+第一商業台,第一商業台
+年代MUCH台,年代MUCH台
+東風衛視台,東風衛視台
+霹靂台灣台,霹靂台灣台
+客家電視台,客家電視台
+金光布袋戲,金光布袋戲
+國會頻道1台,國會頻道1台
+國會頻道2台,國會頻道2台
+原住民電視台,原住民電視台
+豬哥亮歌廳秀,豬哥亮歌廳秀
+麥卡貝綜藝台,麥卡貝綜藝台
+ETtoday綜合台,ETtoday綜合台
+Nicke Jr(多音轨),Nicke Jr(多音轨)
+曼迪日本台,曼迪日本台
+BBCcbeebies(多音轨),BBCcbeebies(多音轨)
+CARTOONITO(多音轨),CARTOONITO(多音轨)
+Dreamworks(多音轨),Dreamworks(多音轨)
+人間衛視,人間衛視
+大愛一台,大愛一台
+大愛二台,大愛二台
+華藏衛視,華藏衛視
+好消息1台,好消息1台
+好消息2台,好消息2台
+唯心電視台,唯心電視台
+無上師電視,無上師電視
+生命電視台,生命電視台
+佛衛慈悲台,佛衛慈悲台
+Z,Z
+DW,DW
+BBC,BBC
+TV5Monde,TV5Monde
+鏡新聞频道,鏡新聞频道
+公視新聞台,公視新聞台
+中天新聞二,中天新聞二
+年代新聞台,年代新聞台
+三立 iNEWS,三立 iNEWS
+壹電視新聞,壹電視新聞
+中天亞洲台,中天亞洲台
+東森財經台,東森財經台
+寰宇財經台,寰宇財經台
+彭博財經台,彭博財經台
+廣東新聞HD,廣東新聞HD
+北京影視HD,北京影視HD
+第一財經HD,第一財經HD
+四海釣魚HD,四海釣魚HD
+北京體育HD,北京體育HD
+哈哈炫動HD,哈哈炫動HD
+CCTV英語台,CCTV英語台
+CCTV法語台,CCTV法語台
+CCTV俄語台,CCTV俄語台
+CCTV阿拉伯,CCTV阿拉伯
+陜西衛視HD,陜西衛視HD
+央視精品HD,央視精品HD
+연합뉴스TV,연합뉴스TV
+Australia ABC News,Australia ABC News
+Россия-24,Россия-24
+NOW 直播台(多音轨),NOW 直播台(多音轨)
+第一頻道台,第一頻道台
+時代劇専門チャンネル,時代劇専門チャンネル
+日本テレビ,日本テレビ
+フジテレビ,フジテレビ
+テレビ東京,テレビ東京
+テレビ朝日,テレビ朝日
+ゴルフネットワーク,ゴルフネットワーク
+BSプレミアム,BSプレミアム
+ＢＳアニマックス,ＢＳアニマックス
+チャンネル銀河,チャンネル銀河
+3 เอชดี,3 เอชดี
+5 เอชดี,5 เอชดี
+7 เอชดี,7 เอชดี
+เจเคเอ็น 18,เจเคเอ็น 18
+เนชั่น ชาแนล,เนชั่น ชาแนล
+เวิร์คพอยท์,เวิร์คพอยท์
+เอ็นบีที 2 เอชดี,เอ็นบีที 2 เอชดี
+เอ็มคอท เอชดี 30,เอ็มคอท เอชดี 30
+ไทไชโย,ไทไชโย
+โมโน 29,โมโน 29
+ไทยพีบีเอส เอชดี,ไทยพีบีเอส เอชดี
+ไทยรัฐทีวี เอชดี,ไทยรัฐทีวี เอชดี
+ทรู ปลูกปัญญา,ทรู ปลูกปัญญา
+ยาตีมทีวี,ยาตีมทีวี
+จีเอ็มเอ็ม 25,จีเอ็มเอ็ม 25
+ช่อง 8,ช่อง 8
+ซีเอ็นเอ็น,ซีเอ็นเอ็น
+ทรูโฟร์ยู,ทรูโฟร์ยู
+ทีพีทีวี,ทีพีทีวี
+ท็อปนิวส์,ท็อปนิวส์
+ทีเอ็นเอ็น,ทีเอ็นเอ็น
+ไวท์แชนแนล,ไวท์แชนแนล
+การ์ตูนคลับแชนเนล,การ์ตูนคลับแชนเนล
+บูมเมอแรง,บูมเมอแรง
+พีพีทีวี เอชดี,พีพีทีวี เอชดี
+ราม่า แชลเนล,ราม่า แชลเนล
+วัน เอชดี 31,วัน เอชดี 31
+ธรรมะทีวี,ธรรมะทีวี
+อมรินทร์ ทีวี เอชดี,อมรินทร์ ทีวี เอชดี
+RHK 31,RHK 31
+RHK 32,RHK 32
+HOY TV76,HOY TV76
+HOY TV77(多音轨),HOY TV77(多音轨)
+HOY TV78(多音轨),HOY TV78(多音轨)
+澳視葡文HD,澳視葡文HD
+澳門資訊HD,澳門資訊HD
+澳門-Macau,澳門-Macau
+TVB 生活台(多音轨),TVB 生活台(多音轨)
+有線 18 台,有線 18 台
+TVB 88 台(多音轨),TVB 88 台(多音轨)
+Now 華劇台(多音轨),Now 華劇台(多音轨)
+黃金華語劇(多音轨),黃金華語劇(多音轨)
+TVB 華語劇(多音轨),TVB 華語劇(多音轨)
+TVB 戲曲台(多音轨),TVB 戲曲台(多音轨)
+TVB 亞洲劇(多音轨),TVB 亞洲劇(多音轨)
+TVB 粵語台,TVB 粵語台
+TVB    EYT,TVB    EYT
+TVB 識食台,TVB 識食台
+TVB 識嘆台,TVB 識嘆台
+TVB 音樂台,TVB 音樂台
+TVB 煲劇台,TVB 煲劇台
+TVB 劇場台,TVB 劇場台
+TVB 話當年,TVB 話當年
+TVB 體育台,TVB 體育台
+黃金翡翠台,黃金翡翠台
+KBS 1,KBS 1
+KBS 2,KBS 2
+MBC,MBC
+SBS,SBS
+YTN,YTN
+MBN,MBN
+OCN,OCN
+Mnet,Mnet
+iNet,iNet
+JTBC,JTBC
+채널A,채널A
+바둑TV,바둑TV
+TV조선,TV조선
+SBS골프,SBS골프
+JTBC골프,JTBC골프
+KBS스포츠,KBS스포츠
+SBS스포츠,SBS스포츠
+MBC스포츠+,MBC스포츠+
+KBS드라마,KBS드라마
+KBS JOY,KBS JOY
+KBS Life,KBS Life
+KBS KIDS,KBS KIDS
+KBS Story,KBS Story
+KBS NEWSD,KBS NEWSD
+NBA,NBA
