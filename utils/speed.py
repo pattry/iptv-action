@@ -46,6 +46,7 @@ stability_window = 4
 stability_threshold = 0.12
 segment_sample_limit = 2
 playlist_max_bytes = 2 * 1024 * 1024
+min_media_sample_bytes = 16 * 1024
 
 ad_filter_keywords = [
     "no_signal",
@@ -62,7 +63,7 @@ ad_filter_keywords = [
     "/ad/",
     "/ads/",
 ]
-ad_max_loop_duration = 90
+ad_static_playlist_max_segments = 50
 
 
 def create_speed_test_session(concurrency: int):
@@ -92,8 +93,30 @@ async def _session(session, concurrency: int = 1):
         yield created_session
 
 
+def _looks_like_media_payload(payload: bytes) -> bool:
+    data = bytes(payload or b"")[:4096]
+    if not data:
+        return False
+    if data.lstrip().startswith(b"#EXTM3U"):
+        return True
+    if data[0] == 0x47:
+        return all(data[index] == 0x47 for index in range(0, len(data), 188))
+    if data.startswith((b"FLV", b"OggS", b"ID3", b"\x1a\x45\xdf\xa3")):
+        return True
+    if len(data) >= 2 and data[0] == 0xFF and data[1] & 0xE0 == 0xE0:
+        return True
+    if data[:4] == b"RIFF" and data[8:12] in (b"AVI ", b"WAVE"):
+        return True
+    if len(data) >= 8 and data[4:8] in {
+        b"ftyp", b"styp", b"moov", b"moof", b"sidx", b"mdat", b"free", b"wide",
+    }:
+        return True
+    return b"<MPD" in data[:2048]
+
+
 async def get_speed_with_download(url: str, headers: dict = None, session: Any = None,
-                                  timeout: int = speed_test_timeout, semaphore=None) -> dict[str, float | None]:
+                                  timeout: int = speed_test_timeout, semaphore=None,
+                                  verify_media: bool = False) -> dict[str, float | None]:
     """
     Get the speed of the url with a total timeout
     """
@@ -103,6 +126,8 @@ async def get_speed_with_download(url: str, headers: dict = None, session: Any =
     min_bytes = 64 * 1024
     last_sample_time = start_time
     last_sample_size = 0
+    sniff = bytearray()
+    sniffed = not verify_media
 
     if session is None:
         session = ClientSession(connector=TCPConnector(ssl=False), trust_env=True)
@@ -116,9 +141,23 @@ async def get_speed_with_download(url: str, headers: dict = None, session: Any =
             async with session.get(url, headers=headers, timeout=timeout) as response:
                 if response.status != 200:
                     raise Exception("Invalid response")
+                content_type = str(
+                    response.headers.get("Content-Type", "") if getattr(response, "headers", None) else ""
+                ).lower()
+                if verify_media and any(
+                    value in content_type
+                    for value in ("text/html", "application/xhtml", "application/json", "javascript")
+                ):
+                    raise Exception("Response is not media")
                 delay = int(round((time() - start_time) * 1000))
                 async for chunk in response.content.iter_any():
                     if chunk:
+                        if not sniffed:
+                            sniff.extend(chunk[:max(0, 4096 - len(sniff))])
+                            if len(sniff) >= 512:
+                                if not _looks_like_media_payload(sniff):
+                                    raise Exception("Response is not media")
+                                sniffed = True
                         total_size += len(chunk)
                         now = time()
                         elapsed = now - start_time
@@ -140,6 +179,8 @@ async def get_speed_with_download(url: str, headers: dict = None, session: Any =
                                     'size': total_size,
                                     'time': total_time,
                                 }
+                if verify_media and sniff and not sniffed and not _looks_like_media_payload(sniff):
+                    raise Exception("Response is not media")
     except asyncio.CancelledError:
         raise
     except Exception:
@@ -149,6 +190,8 @@ async def get_speed_with_download(url: str, headers: dict = None, session: Any =
             await session.close()
     total_time = time() - start_time
     speed_value = total_size / total_time / 1024 / 1024 if total_time > 0 else 0.0
+    if verify_media and total_size < min_media_sample_bytes:
+        speed_value = 0.0
     return {
         'speed': speed_value,
         'delay': delay,
@@ -231,9 +274,12 @@ def is_ad_playlist(media_playlist, base_url: str = "") -> bool:
     if any(keyword in haystack for keyword in ad_filter_keywords):
         return True
     if getattr(media_playlist, "is_endlist", False):
-        total_duration = sum(segment.duration or 0 for segment in segments)
-        if 0 < total_duration <= ad_max_loop_duration:
-            return True
+        return True
+    if (
+        getattr(media_playlist, "media_sequence", None) == 0
+        and len(segments) > ad_static_playlist_max_segments
+    ):
+        return True
     return False
 
 
@@ -266,6 +312,7 @@ async def get_result(url: str, headers: dict = None, resolution: str = None,
     info = {'speed': 0.0, 'delay': -1, 'resolution': resolution}
     location = None
     segment_urls = []
+    encrypted = False
     try:
         url = quote(url, safe=':/?$&=@[]%').partition('$')[0]
         async with _session(session) as active_session:
@@ -313,16 +360,24 @@ async def get_result(url: str, headers: dict = None, resolution: str = None,
                             media_playlist = m3u8.loads(playlist_content)
                             if open_filter_ad and is_ad_playlist(media_playlist, playlist_url):
                                 raise Exception("Ad source filtered")
+                            encrypted = any(
+                                (getattr(key, "method", None) or "NONE").upper() != "NONE"
+                                for key in getattr(media_playlist, "keys", [])
+                            )
                             segment_urls = [urljoin(playlist_url, segment.uri) for segment in media_playlist.segments]
                     else:
                         if open_filter_ad and is_ad_playlist(m3u8_obj, url):
                             raise Exception("Ad source filtered")
+                        encrypted = any(
+                            (getattr(key, "method", None) or "NONE").upper() != "NONE"
+                            for key in getattr(m3u8_obj, "keys", [])
+                        )
                         segment_urls = [urljoin(url, segment.uri) for segment in segments]
                     if not segment_urls:
                         raise Exception("Segment urls not found")
                 else:
                     res_info = await get_speed_with_download(
-                        url, headers, active_session, timeout, semaphore=http_semaphore
+                        url, headers, active_session, timeout, semaphore=http_semaphore, verify_media=True
                     )
                     info.update({'speed': res_info['speed'], 'delay': res_info['delay']})
                 if segment_urls:
@@ -336,6 +391,7 @@ async def get_result(url: str, headers: dict = None, resolution: str = None,
                             active_session,
                             timeout,
                             semaphore=http_semaphore,
+                            verify_media=not encrypted,
                         )
                         for ts_url in sampled_segment_urls
                     ]
