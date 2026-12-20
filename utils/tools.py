@@ -861,7 +861,16 @@ def get_urls_from_file(path: str, pattern_search: bool = True) -> list:
                     if match:
                         urls.append(match.group().strip())
                 else:
-                    urls.append(line)
+                    keyword = line
+                    normalized_separator = keyword.replace("，", ",", 1)
+                    if "," in normalized_separator:
+                        _, candidate = normalized_separator.split(",", 1)
+                        candidate = candidate.strip()
+                        if candidate.lower().startswith(("http://", "https://", "rtmp://", "rtsp://")):
+                            keyword = candidate
+                    keyword = keyword.partition("$")[0].strip()
+                    if keyword and keyword not in urls:
+                        urls.append(keyword)
     return urls
 
 
