@@ -102,6 +102,8 @@ CONFIG_SCHEMA = {
     "subscribe_num": ConfigRule(kind="integer", minimum=0),
     "speed_test_limit": ConfigRule(kind="integer", minimum=0),
     "speed_test_timeout": ConfigRule(kind="integer", minimum=1),
+    "ad_retry_count": ConfigRule(kind="integer", minimum=0, maximum=10),
+    "ad_retry_delay": ConfigRule(kind="integer", minimum=0, maximum=300),
     "stream_screenshot_timeout": ConfigRule(kind="integer", minimum=1, maximum=60),
     "stream_screenshot_width": ConfigRule(kind="integer", minimum=160, maximum=3840),
     "request_timeout": ConfigRule(kind="integer", minimum=1),
@@ -301,6 +303,14 @@ class ConfigManager:
         return self.config.getboolean(
             "Settings", "open_filter_ad", fallback=True
         )
+
+    @property
+    def ad_retry_count(self):
+        return self.config.getint("Settings", "ad_retry_count", fallback=2)
+
+    @property
+    def ad_retry_delay(self):
+        return self.config.getint("Settings", "ad_retry_delay", fallback=8)
 
     @property
     def ipv_type(self):
