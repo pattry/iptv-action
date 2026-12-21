@@ -25,6 +25,7 @@ from utils.ip_checker import IPChecker
 from utils.requests.tools import headers as request_headers
 from utils.speed import (
     create_speed_test_session,
+    get_ad_retry_budget,
     get_speed,
     get_speed_result,
     get_sort_result
@@ -995,7 +996,9 @@ async def test_speed(
                         continue
                     result = {}
                     try:
-                        async with asyncio.timeout(config.speed_test_timeout):
+                        async with asyncio.timeout(
+                            config.speed_test_timeout + get_ad_retry_budget()
+                        ):
                             result = await get_speed(
                                 info,
                                 headers=info.get("headers") or None,
