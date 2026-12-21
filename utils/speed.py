@@ -64,6 +64,12 @@ ad_filter_keywords = [
     "/ads/",
 ]
 ad_static_playlist_max_segments = 50
+ad_retry_count = config.ad_retry_count
+ad_retry_delay = config.ad_retry_delay
+
+
+class AdSourceSuspected(Exception):
+    """A playlist looks like an ad or placeholder source and should be rechecked."""
 
 
 def create_speed_test_session(concurrency: int):
@@ -359,7 +365,7 @@ async def get_result(url: str, headers: dict = None, resolution: str = None,
                         if playlist_content:
                             media_playlist = m3u8.loads(playlist_content)
                             if open_filter_ad and is_ad_playlist(media_playlist, playlist_url):
-                                raise Exception("Ad source filtered")
+                                raise AdSourceSuspected("Ad source filtered")
                             encrypted = any(
                                 (getattr(key, "method", None) or "NONE").upper() != "NONE"
                                 for key in getattr(media_playlist, "keys", [])
@@ -367,7 +373,7 @@ async def get_result(url: str, headers: dict = None, resolution: str = None,
                             segment_urls = [urljoin(playlist_url, segment.uri) for segment in media_playlist.segments]
                     else:
                         if open_filter_ad and is_ad_playlist(m3u8_obj, url):
-                            raise Exception("Ad source filtered")
+                            raise AdSourceSuspected("Ad source filtered")
                         encrypted = any(
                             (getattr(key, "method", None) or "NONE").upper() != "NONE"
                             for key in getattr(m3u8_obj, "keys", [])
@@ -407,6 +413,8 @@ async def get_result(url: str, headers: dict = None, resolution: str = None,
                     info['delay'] = int(sum(delays) / len(delays)) if delays else -1
     except asyncio.CancelledError:
         raise
+    except AdSourceSuspected:
+        raise
     except Exception:
         pass
     probe_speed_threshold = min(
@@ -429,6 +437,40 @@ async def get_result(url: str, headers: dict = None, resolution: str = None,
         except Exception:
             pass
     return info
+
+
+def get_ad_retry_budget() -> int:
+    if not open_filter_ad:
+        return 0
+    return max(0, ad_retry_count) * max(0, ad_retry_delay)
+
+
+async def get_result_with_ad_retry(url: str, headers: dict = None, resolution: str = None,
+                                   filter_resolution: bool = config.open_filter_resolution,
+                                   timeout: int = speed_test_timeout, session: Any = None,
+                                   http_semaphore=None, probe_semaphore=None,
+                                   redirects_remaining: int = 5) -> dict[str, float | None]:
+    attempts = 1 + (max(0, ad_retry_count) if open_filter_ad else 0)
+    for attempt in range(attempts):
+        try:
+            return await get_result(
+                url,
+                headers,
+                resolution,
+                filter_resolution,
+                timeout,
+                session=session,
+                http_semaphore=http_semaphore,
+                probe_semaphore=probe_semaphore,
+                redirects_remaining=redirects_remaining,
+            )
+        except AdSourceSuspected:
+            if attempt + 1 >= attempts:
+                raise
+            delay = max(0, ad_retry_delay)
+            if delay:
+                await asyncio.sleep(delay)
+    raise AdSourceSuspected("Ad source filtered")
 
 
 async def get_delay_requests(url, timeout=speed_test_timeout, proxy=None):
@@ -663,7 +705,7 @@ async def get_speed(data, headers=None, ipv6_proxy=None, filter_resolution=open_
                         except Exception:
                             pass
             else:
-                result.update(await get_result(
+                result.update(await get_result_with_ad_retry(
                     url,
                     headers,
                     resolution,
@@ -675,6 +717,9 @@ async def get_speed(data, headers=None, ipv6_proxy=None, filter_resolution=open_
                 ))
             if cache_key:
                 cache.setdefault(cache_key, []).append(result)
+    except AdSourceSuspected as exc:
+        result["test_status"] = "ad_filtered"
+        result["error_type"] = type(exc).__name__
     except Exception as exc:
         result["test_status"] = "request_error"
         result["error_type"] = type(exc).__name__
