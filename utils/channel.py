@@ -12,6 +12,11 @@ from typing import cast
 import utils.constants as constants
 from utils.artifacts import ArtifactWriter
 from utils.alias import Alias
+from utils.blacklist import (
+    filter_blacklisted_channel_data,
+    is_channel_url_blacklisted,
+    load_blacklist_rules,
+)
 from utils.cache import load_json_gz
 from utils.channel_quality import channel_result_rejection, is_channel_result_valid
 from utils.config import config
@@ -224,6 +229,8 @@ def get_channel_data_from_file(channels, file, whitelist_maps, blacklist,
                 if first_time:
                     for whitelist_url in get_whitelist_url(whitelist_maps, name):
                         formatted = format_channel_data(whitelist_url, "whitelist")
+                        if is_channel_url_blacklisted(formatted["url"], blacklist, name):
+                            continue
                         if formatted["url"] not in existing_urls:
                             category_dict[name].append(formatted)
                             existing_urls.add(formatted["url"])
@@ -232,6 +239,8 @@ def get_channel_data_from_file(channels, file, whitelist_maps, blacklist,
                         matched_hls_names.add(name)
                         for hls_url in hls_data[name]:
                             formatted = format_channel_data(hls_url, "hls")
+                            if is_channel_url_blacklisted(formatted["url"], blacklist, name):
+                                continue
                             if formatted["url"] not in existing_urls:
                                 category_dict[name].append(formatted)
                                 existing_urls.add(formatted["url"])
@@ -243,7 +252,7 @@ def get_channel_data_from_file(channels, file, whitelist_maps, blacklist,
                             if alias_name in local_data:
                                 matched_local_names.add(alias_name)
                                 for local_url in local_data[alias_name]:
-                                    if not check_url_by_keywords(local_url, blacklist):
+                                    if not check_url_by_keywords(local_url, blacklist, name):
                                         local_url_origin: OriginType = "whitelist" if is_url_whitelisted(whitelist_maps,
                                                                                                          local_url,
                                                                                                          name) else "local"
@@ -259,7 +268,7 @@ def get_channel_data_from_file(channels, file, whitelist_maps, blacklist,
                                         if re.match(pattern, local_name):
                                             matched_local_names.add(local_name)
                                             for local_url in local_data[local_name]:
-                                                if not check_url_by_keywords(local_url, blacklist):
+                                                if not check_url_by_keywords(local_url, blacklist, name):
                                                     local_url_origin: OriginType = "whitelist" if is_url_whitelisted(
                                                         whitelist_maps,
                                                         local_url,
@@ -273,10 +282,11 @@ def get_channel_data_from_file(channels, file, whitelist_maps, blacklist,
                 if url:
                     if is_url_whitelisted(whitelist_maps, url, name):
                         formatted = format_channel_data(url, "whitelist")
-                        if formatted["url"] not in existing_urls:
+                        if (not is_channel_url_blacklisted(formatted["url"], blacklist, name)
+                                and formatted["url"] not in existing_urls):
                             category_dict[name].append(formatted)
                             existing_urls.add(formatted["url"])
-                    elif open_local and not check_url_by_keywords(url, blacklist):
+                    elif open_local and not check_url_by_keywords(url, blacklist, name):
                         formatted = format_channel_data(url, "local")
                         if formatted["url"] not in existing_urls:
                             category_dict[name].append(formatted)
@@ -291,7 +301,7 @@ def get_channel_data_from_file(channels, file, whitelist_maps, blacklist,
                     format_channel_data(local_url, "whitelist" if is_url_whitelisted(whitelist_maps, local_url,
                                                                                      local_name) else "local")
                     for local_url in local_urls
-                    if not check_url_by_keywords(local_url, blacklist)
+                    if not check_url_by_keywords(local_url, blacklist, local_name)
                 ]
                 if unmatch_local_urls:
                     append_unmatch_data(local_name, unmatch_local_urls)
@@ -300,7 +310,15 @@ def get_channel_data_from_file(channels, file, whitelist_maps, blacklist,
             for hls_name, hls_urls in hls_data.items():
                 if hls_name in matched_hls_names:
                     continue
-                unmatch_hls_urls = [format_channel_data(hls_url, "hls") for hls_url in hls_urls]
+                    unmatch_hls_urls = [
+                        formatted
+                        for hls_url in hls_urls
+                        if not is_channel_url_blacklisted(
+                            (formatted := format_channel_data(hls_url, "hls"))["url"],
+                            blacklist,
+                            hls_name,
+                        )
+                    ]
                 if unmatch_hls_urls:
                     append_unmatch_data(hls_name, unmatch_hls_urls)
     return channels
@@ -355,14 +373,14 @@ def get_channel_items(whitelist_maps, blacklist, reporter=None) -> CategoryChann
     if config.open_history and os.path.exists(constants.cache_path):
         unmatched_history = defaultdict(list)
 
-        def _append_history_items(channel_data, info_list):
+        def _append_history_items(channel_data, info_list, channel_name):
             urls = [url for item in channel_data if (url := item.get("url"))]
             for info in info_list:
                 if not info:
                     continue
                 info_url = info.get("url")
                 try:
-                    if info.get("origin") in retain_origin or check_url_by_keywords(info_url, blacklist):
+                    if info.get("origin") in retain_origin or check_url_by_keywords(info_url, blacklist, channel_name):
                         continue
                     if check_channel_need_frozen(info):
                         mark_url_bad(info_url, initial=True)
@@ -383,13 +401,13 @@ def get_channel_items(whitelist_maps, blacklist, reporter=None) -> CategoryChann
                     if targets:
                         for target_cate, target_name in targets:
                             channel_data = channels[target_cate][target_name]
-                            _append_history_items(channel_data, info_list)
+                            _append_history_items(channel_data, info_list, target_name)
                             if not channel_data:
                                 for info in info_list:
                                     old_result_url = info.get("url") if info else None
                                     if info and info.get(
                                             "origin") not in retain_origin and old_result_url and not check_url_by_keywords(
-                                        old_result_url, blacklist):
+                                        old_result_url, blacklist, name):
                                         channel_data.append(info)
                     else:
                         unmatched_history[name].extend(info_list)
@@ -523,8 +541,10 @@ def append_data_to_info_data(
                     continue
                 if is_url_frozen(normalized_url):
                     continue
-                if blacklist and check_url_by_keywords(normalized_url, blacklist):
+                if blacklist and check_url_by_keywords(normalized_url, blacklist, name):
                     continue
+            elif is_channel_url_blacklisted(normalized_url, blacklist, name):
+                continue
 
             channel_id = stable_result_id(normalized_url, headers)
 
@@ -1433,6 +1453,9 @@ def write_channel_to_file(
     Write channel to file
     """
     try:
+        data = filter_blacklisted_channel_data(
+            data, load_blacklist_rules(constants.blacklist_path)
+        )
         if not skip_print:
             print(t("msg.writing_result"), flush=True)
         open_empty_category = config.open_empty_category
