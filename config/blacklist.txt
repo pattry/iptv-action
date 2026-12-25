@@ -1,4 +1,12 @@
 # 这是接口黑名单列表，符合关键字的接口将被拦截，一个关键字一行
+# 全局关键字：填链接的一部分，将拦截所有频道中的该链接。
+# 频道定向规则：填“频道名,链接的一部分”，仅拦截该频道下的该链接；优先级高于白名单。
+# 中文逗号或英文逗号均可。示例：频道名,https://example.com/path/
+# This is the interface blacklist list. A keyword blocks matching URLs in all channels.
+# Channel-scoped syntax: channel name,url keyword. It only blocks that channel and overrides the whitelist.
+
+
+# 这是接口黑名单列表，符合关键字的接口将被拦截，一个关键字一行
 # This is the interface blacklist list, the interface matching the keyword will be blocked, one keyword line
 /audio/
 audio
@@ -18,3 +26,13 @@ https://smt.1678520.xyz/163189/
 
 http://121.199.48.54/live1/
 http://110.40.170.5:8890/diai/live_iptv
+
+# 频道定向规则：填“频道名,链接的一部分”，仅拦截该频道下的该链接；优先级高于白名单。
+
+
+
+
+
+
+
+
