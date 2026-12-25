@@ -14,6 +14,7 @@ from updates.epg import get_epg
 from updates.epg.tools import write_to_xml, compress_to_gz
 from updates.subscribe import get_channels_by_subscribe_urls
 from utils.aggregator import ResultAggregator
+from utils.blacklist import filter_blacklisted_channel_data, load_blacklist_rules
 from utils.cache import load_json_gz, save_json_gz
 from utils.channel import get_channel_items, append_total_data, get_speed_test_status, test_speed
 from utils.channel_repository import finish_run, prune_stream_screenshots, start_run
@@ -27,7 +28,6 @@ from utils.speed import clear_cache
 from utils.tools import (
     process_nested_dict,
     format_interval,
-    get_urls_from_file,
     get_version_info,
     get_urls_len,
     get_total_urls,
@@ -146,7 +146,7 @@ class UpdateSource:
         self.run_metrics = {}
         self.run_outcome = None
         self.whitelist_maps = load_whitelist_maps(constants.whitelist_path)
-        self.blacklist = get_urls_from_file(constants.blacklist_path, pattern_search=False)
+        self.blacklist = load_blacklist_rules(constants.blacklist_path)
         self.channel_items = get_channel_items(self.whitelist_maps, self.blacklist, reporter=self.reporter)
         self.channel_data = {}
 
@@ -377,6 +377,7 @@ class UpdateSource:
     # stage 3: aggregator lifecycle
     # ----------------------------
     async def _start_aggregator(self, cache: dict):
+        cache = filter_blacklisted_channel_data(cache, self.blacklist)
         self.aggregator = ResultAggregator(
             base_data=self.channel_data,
             first_channel_name=self.channel_names[0] if self.channel_names else None,
