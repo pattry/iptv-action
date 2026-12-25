@@ -324,14 +324,16 @@ def check_ipv_type_match(ipv_type: str) -> bool:
     return config_ipv_type == ipv_type or config_ipv_type == "all"
 
 
-def check_url_by_keywords(url, keywords=None):
+def check_url_by_keywords(url, keywords=None, channel_name=None):
     """
-    Check by URL keywords
+    Check by URL keywords, optionally using channel-scoped blacklist rules.
     """
     if not keywords:
         return False
-    else:
-        return any(keyword in url for keyword in keywords)
+    checker = getattr(keywords, "is_blocked", None)
+    if callable(checker):
+        return checker(url, channel_name)
+    return any(keyword in url for keyword in keywords)
 
 
 def merge_objects(*objects, match_key=None):
