@@ -26,12 +26,12 @@ from utils.config import config
 from utils.tools import check_url_by_keywords
 
 
-SAMPLE_CHANNEL = "天映新加坡"
-SAMPLE_KEYWORD = "https://10.fast.hidns.vip/163189/typd/"
+SAMPLE_CHANNEL = "示例影视频道"
+SAMPLE_KEYWORD = "https://media.example.test/release/channel-a/"
 SAMPLE_URL = SAMPLE_KEYWORD + "chunk-01.m3u8?token=abc"
 SECOND_BLOCKED_URL = SAMPLE_KEYWORD + "other/index.m3u8"
-OTHER_URL = "https://cdn.example.com/live/other.m3u8"
-UNRELATED_URL = "https://cdn.example.com/live/unrelated.m3u8"
+OTHER_URL = "https://cdn.example.test/live/other.m3u8"
+UNRELATED_URL = "https://cdn.example.test/live/unrelated.m3u8"
 
 
 class BlacklistRuleLoadingTests(unittest.TestCase):
