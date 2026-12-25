@@ -25,11 +25,12 @@ from desktop_ui.stream_status import (
 )
 from desktop_ui.widgets import AccentPushButton, AppEditableComboBox, AppLineEdit, AppSearchLineEdit, ContinuousTreeItemDelegate, DangerPushButton, TableCheckBoxDelegate, TableCheckBoxHeader, apply_dialog_theme, configure_table_columns, localize_dialog_buttons, warning_message_box
 from utils.channel import write_channel_to_file
+from utils.blacklist import load_blacklist_rules
 from utils.channel_repository import add_manual_result, delete_channel_records, delete_channel_results, get_channel, list_categories, list_channel_results, list_channels, list_result_urls_by_channel, load_selected_snapshot, reset_channel_selection, set_channel_logo, set_channel_selection, upsert_manual_channel
 from utils.config import config, resource_path
 from utils.i18n import t
 from utils.local_source_importer import _decode, parse_local_source_file
-from utils.tools import check_url_by_keywords, get_public_url, get_urls_from_file
+from utils.tools import check_url_by_keywords, get_public_url
 from utils.user_actions import add_channel, add_manual_channel_result, add_to_blacklist, add_to_whitelist, delete_channels, delete_manual_channel_results
 from utils.whitelist import is_url_whitelisted, load_whitelist_maps
 
@@ -1310,13 +1311,13 @@ class ChannelCenterPage(QWidget):
         try:
             result_urls = list_result_urls_by_channel(constants.channel_results_path)
             whitelist_maps = load_whitelist_maps(constants.whitelist_path)
-            blacklist = get_urls_from_file(constants.blacklist_path, pattern_search=False)
+            blacklist = load_blacklist_rules(constants.blacklist_path)
         except Exception:
-            result_urls, whitelist_maps, blacklist = {}, ({}, {}), []
+            result_urls, whitelist_maps, blacklist = {}, ({}, {}), None
         for row in rows:
             urls = result_urls.get(row["channel_key"], [])
             row["whitelist_count"] = sum(is_url_whitelisted(whitelist_maps, url, row["name"]) for url in urls)
-            row["blacklist_count"] = sum(check_url_by_keywords(url, blacklist) for url in urls)
+            row["blacklist_count"] = sum(check_url_by_keywords(url, blacklist, row["name"]) for url in urls)
             row["batch_selected"] = row.get("channel_key") in selected_keys
             row["operation_state"] = (
                 "testing" if row.get("channel_key") in self._channel_operation_states else None
