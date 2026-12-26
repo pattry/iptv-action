@@ -1,4 +1,5 @@
 import asyncio
+import re
 from collections import defaultdict
 from time import time
 
@@ -20,6 +21,21 @@ from utils.tools import (
     save_url_content,
     disable_urls_in_file,
 )
+
+_CCTV_CHANNEL_RE = re.compile(r"^CCTV(\d{1,2})(\+|K)?$", re.IGNORECASE)
+_CCTV_URL_CHANNEL_RE = re.compile(r"cctv[-\s_]?(\d{1,2})(plus|p|k|\+)", re.IGNORECASE)
+
+
+def resolve_channel_name_from_url(name: str, url: str) -> str:
+    """Use an explicit CCTV URL suffix to correct an upstream channel label."""
+    if not _CCTV_CHANNEL_RE.fullmatch(name or "") or not url:
+        return name
+    match = _CCTV_URL_CHANNEL_RE.search(url)
+    if not match:
+        return name
+    number, suffix = match.groups()
+    resolved = f"CCTV{number}{'K' if suffix.lower() == 'k' else '+'}"
+    return resolved
 
 
 def _channel_item_key(item):
@@ -219,7 +235,7 @@ async def get_channels_by_subscribe_urls(
                     url = item.get("value", "").strip()
                     if not data_name or not url:
                         continue
-                    name = format_channel_name(data_name)
+                    name = resolve_channel_name_from_url(format_channel_name(data_name), url)
                     if normalized_names and name not in normalized_names:
                         if unmatched_logged < unmatched_log_limit:
                             unmatched_writer.write({
