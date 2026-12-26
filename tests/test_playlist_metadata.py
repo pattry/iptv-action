@@ -6,7 +6,7 @@ from contextlib import ExitStack
 from unittest.mock import AsyncMock, PropertyMock, patch
 
 import utils.constants as constants
-from updates.subscribe.request import get_channels_by_subscribe_urls
+from updates.subscribe.request import get_channels_by_subscribe_urls, resolve_channel_name_from_url
 from utils.channel import (
     _TOTAL_URLS_CACHE,
     _WRITTEN_CONTENT_DIGESTS,
@@ -208,6 +208,87 @@ https://example.com/live.m3u8
         self.assertEqual(
             [item["catchup"]["catchup-source"] for item in channels],
             ["archive-a", "archive-b"],
+        )
+
+    async def test_subscription_url_suffix_reclassifies_mislabelled_cctv_channels(self):
+        content = """#EXTM3U
+#EXTINF:-1,CCTV4
+http://example.com/live/cctv4k.m3u8
+#EXTINF:-1,CCTV5
+http://example.com/live/cctv5p.m3u8
+#EXTINF:-1,CCTV8
+http://example.com/live/cctv8k.m3u8
+#EXTINF:-1,CCTV4
+http://example.com/live/cctv4hd.m3u8
+"""
+        reporter = Reporter(enable_console=False, enable_runtime_file=False)
+
+        with tempfile.TemporaryDirectory() as temp_dir, self.output_config(), (
+            patch.object(constants, "unmatch_log_path", os.path.join(temp_dir, "unmatch.log"))
+        ), patch.object(
+            constants,
+            "unmatch_jsonl_path",
+            os.path.join(temp_dir, "unmatch.jsonl"),
+        ), patch(
+            "updates.subscribe.request.fetch_first",
+            new=AsyncMock(return_value=content),
+        ), patch(
+            "updates.subscribe.request.save_url_content"
+        ):
+            result = await get_channels_by_subscribe_urls(
+                ["https://example.com/list.m3u"],
+                names=["CCTV4", "CCTV4K", "CCTV5", "CCTV5+", "CCTV8", "CCTV8K"],
+                reporter=reporter,
+            )
+        reporter.close()
+
+        self.assertEqual(
+            [item["url"] for item in result["CCTV4"]],
+            ["http://example.com/live/cctv4hd.m3u8"],
+        )
+        self.assertEqual(
+            [item["url"] for item in result["CCTV4K"]],
+            ["http://example.com/live/cctv4k.m3u8"],
+        )
+        self.assertEqual(
+            [item["url"] for item in result["CCTV5+"]],
+            ["http://example.com/live/cctv5p.m3u8"],
+        )
+        self.assertEqual(
+            [item["url"] for item in result["CCTV8K"]],
+            ["http://example.com/live/cctv8k.m3u8"],
+        )
+        self.assertNotIn("CCTV5", result)
+        self.assertNotIn("CCTV8", result)
+
+
+class CCTVChannelNameResolutionTests(unittest.TestCase):
+    def test_explicit_url_suffix_overrides_a_conflicting_base_label(self):
+        self.assertEqual(
+            resolve_channel_name_from_url("CCTV4", "http://example.com/live/cctv4k.m3u8"),
+            "CCTV4K",
+        )
+        self.assertEqual(
+            resolve_channel_name_from_url("CCTV5", "http://example.com/live/cctv5p.m3u8"),
+            "CCTV5+",
+        )
+        self.assertEqual(
+            resolve_channel_name_from_url("CCTV8", "http://example.com/live/cctv8k.m3u8"),
+            "CCTV8K",
+        )
+        self.assertEqual(
+            resolve_channel_name_from_url("CCTV4K", "http://example.com/live/cctv8k.m3u8"),
+            "CCTV8K",
+        )
+
+    def test_url_resolution_keeps_unrelated_names_and_base_channels(self):
+        self.assertEqual(
+            resolve_channel_name_from_url("CCTV4", "http://example.com/live/cctv4hd.m3u8"),
+            "CCTV4",
+        )
+        self.assertEqual(
+            resolve_channel_name_from_url("凤凰中文", "http://example.com/live/cctv4k.m3u8"),
+            "凤凰中文",
         )
 
 
