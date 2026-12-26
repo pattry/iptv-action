@@ -1,78 +1,160 @@
 # 这是接口黑名单列表，符合关键字的接口将被拦截，一个关键字一行
+
 # 全局关键字：填链接的一部分，将拦截所有频道中的该链接。
+
 # 频道定向规则：填“频道名,链接的一部分”，仅拦截该频道下的该链接；优先级高于白名单。
+
 # 中文逗号或英文逗号均可。示例：频道名,https://example.com/path/
+
 # This is the interface blacklist list. A keyword blocks matching URLs in all channels.
+
 # Channel-scoped syntax: channel name,url keyword. It only blocks that channel and overrides the whitelist.
 
 
+
+
+
 # 这是接口黑名单列表，符合关键字的接口将被拦截，一个关键字一行
+
 # This is the interface blacklist list, the interface matching the keyword will be blocked, one keyword line
+
 /audio/
+
 audio
+
 https://live.chinacert.cftest5.cn/cnmg/live/
+
 http://jy.bhzz.today:2026/YY1/WMHS
+
 https://my5353.com/dsdyt
+
 https://my5353.com/dsxw
+
 https://stream1.freetv.fun/
+
 http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/
+
 https://event.pull.hebtv.com/jishi/
+
 http://zby.lskk.top/cdnlive.php
+
 https://smt.1678520.xyz/163189/
+
 https://t.freetv.fun/live/
+
 http://php.jdshipin.com:8880/
+
 http://[2409:8087:
+
 https://stream.freetv.fun/
+
 http://iptv.huuc.edu.cn/
+
 http://b.xiongnas.top:8888/rtp
+
 http://0000505.xyz:8888/rtp/
+
 http://rrs03.hw.gmcc.net:8088/PLTV/
+
 http://ottrrs.hl.chinamobile.com/PLTV/
 
+
+
 http://121.199.48.54/live1/
+
 http://110.40.170.5:8890/diai/live_iptv
 
 
 
+
+
+
+
 # 频道定向规则：填“频道名,链接的一部分”，仅拦截该频道下的该链接；优先级高于白名单。
+
 CCTV1,http://107.150.60.122/live/cctv1hd.m3u8
+
 CCTV3,http://38.75.136.137:98/gslb/dsdqpub/cctv3hd.m3u8?auth=testpub
+
 CCTV3,http://173.208.212.130:8181/1080p/cctv3.m3u8
+
 CCTV3,http://173.208.212.130:8181/720p/cctv3.m3u8
+
 CCTV3,http://204.12.221.218:8181/3m1080p/cctv3.m3u8
+
 CCTV3,http://198.204.228.26/live/cctv3hd.m3u8
+
 CCTV4,http://198.204.228.26/live/cctv4hd.m3u8
+
 CCTV4,http://69.30.245.50/live/cctv4.m3u8
+
 CCTV4,http://38.75.136.137:98/gslb/dsdqpub/cctv4hd.m3u8?auth=testpub
+
 CCTV4,http://173.208.212.130:8181/1080p/cctv4.m3u8
+
 CCTV6,http://192.151.150.154/live/cctv6hd.m3u8
+
 CCTV6,http://74.91.26.218:82/live/cctv6hd.m3u8
+
 CCTV7,http://192.151.150.154/live/cctv7hd.m3u8
+
 CCTV7,http://173.208.212.130:8181/720p/cctv7.m3u8
+
 CCTV7,http://38.75.136.137:98/gslb/dsdqpub/cctv7hd.m3u8?auth=testpub
+
 CCTV7,http://69.30.245.50/live/cctv7.m3u8
+
 CCTV10,http://173.208.212.130:8181/1080p/cctv10.m3u8
+
 CCTV10,http://69.30.245.50/live/cctv10.m3u8
+
 CCTV10,http://204.12.221.218:8181/3m1080p/cctv10.m3u8
+
 CCTV10,http://173.208.212.130:8181/720p/cctv10.m3u8
+
 CCTV10,http://38.75.136.137:98/gslb/dsdqpub/cctv10hd.m3u8?auth=testpub
+
 CCTV10,http://198.204.228.26/live/cctv10hd.m3u8
+
 CCTV10,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv10hd
+
 CCTV11,http://173.208.212.130:8181/1080p/cctv11.m3u8
+
 CCTV11,http://173.208.212.130:8181/720p/cctv11.m3u8
+
 CCTV14,http://74.91.26.218:82/live/cctv14hd.m3u8
+
 CCTV15,http://74.91.26.218:82/live/cctv15hd.m3u8
+
 CCTV17,https://live.264788.xyz/channel/cctv17?streamid=348c8c0c04a6d2b900e5a3bcb4af8ce1&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+
 CCTV17,https://live.264788.xyz/channel/cctv17?streamid=f9c36f1e95b5b35eac89cc89583e7c0a&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+
 CCTV17,http://74.91.26.218:82/live/cctv17hd.m3u8
+
 CCTV17,http://vpn.famcloud.top:9878/rtp/239.3.1.151:8144
+
 CCTV17,http://107.150.60.122/live/cctv17hd.m3u8
+
 CCTV17,http://38.75.136.137:98/gslb/dsdqbv/cctv17hd.m3u8?auth=test20251009
+
 CCTV16,http://joyznm.i234.me:20000/rtp/239.3.1.184:8001
+
 湖南经视,https://p8.vzan.com/slowlive/415983998730568937/live.m3u8
+
 三立新闻,http://45.192.97.170:8880/play/1313.m3u8
+
 湖南电视剧,http://175.155.106.72:89/live1/live1.m3u8?zsicd
 
+# 2026-12-26：CCTV 基础频道内屏蔽带 K/P 后缀的错标链接（正确频道 CCTV4K/CCTV5+/CCTV8K 不受影响）
+CCTV4,cctv4k
+CCTV5,cctv5p
+CCTV8,cctv8k
 
-
-
+# 2026-12-26：用户复测不能播放的接口（其中 110.42.52.180 的 token 实际返回约 56 秒 MP4，不是直播）
+http://110.42.52.180:6688/live/live.php?token=D4Ny3ZeP
+http://38.75.136.137:82/live2/cctvxw.m3u8?bt=2&id=cctv2hd&usign=uWWYvWmczYWQt-oieVXygA
+http://120.76.248.139/live/bfgd/4200000063.m3u8
+http://joyznm.i234.me:20000/rtp/239.3.1.105:8092
+http://vpn.famcloud.top:9878/rtp/239.3.1.105:8092
+http://58.54.146.106:85/tsfile/live/0004_1.m3u8?key=txiptv&playlive=1&authid=0
